@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LUNA web compatibility</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { overflow-wrap: anywhere; margin: 0; padding: 1rem; font: 1rem/1.5 system-ui, sans-serif; background: #18181c; color: #eee; }
+    h1 { font-size: 1.4rem; }
+    fieldset { min-width: 0; }
+    legend { max-width: 100%; }
+    fieldset, .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
+    label { display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
+    input, select, button, textarea { font: inherit; max-width: 100%; }
+    input, select, button { min-height: 2.25rem; }
+    :focus { outline: 2px solid #f7c449; outline-offset: 2px; }
+    textarea { width: 100%; min-height: 14rem; font: .875rem/1.4 monospace; }
+  </style>
+</head>
+<body>
+  <h1>LUNA web compatibility</h1>
+  <p>Observations from this page, not a support certification. No session or engine connection is needed.</p>
+  <fieldset id="identity">
+    <legend>Independently verified identity (optional)</legend>
+    <label>Host
+      <select id="host"><option value="unknown">Unknown</option><option value="native-macos">Native macOS LUNA</option><option value="native-windows">Native Windows LUNA</option><option value="browser-development">Standalone browser</option></select>
+    </label>
+    <label>LUNA version<input id="luna-version" placeholder="Unknown" pattern="[0-9]+(\.[0-9]+)+"></label>
+    <label>OS version<input id="os-version" placeholder="Unknown" pattern="[0-9]+(\.[0-9]+)+"></label>
+    <label>Runtime version<input id="runtime-version" placeholder="Unknown" pattern="[0-9]+(\.[0-9]+)+"></label>
+  </fieldset>
+  <p>Only numeric dotted versions are exported; other values become unknown. Do not enter names, credentials or paths.</p>
+  <div class="actions">
+    <button id="check" type="button">Run isolated DOM checks</button>
+    <button id="export" type="button">Export JSON</button>
+    <button id="select" type="button">Select report</button>
+  </div>
+  <p id="export-status" role="status"></p>
+  <label for="report">Report — API/CSS presence and behavior are separate</label>
+  <textarea id="report" readonly spellcheck="false"></textarea>
+  <!-- Copied into an Add On, load luna.global.js before this to report the SDK version. -->
+  <script src="web-compatibility.js"></script>
+</body>
+</html>

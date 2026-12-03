@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List window top tools example</title>
+<!-- Live example of the list window pattern's top tools: two rows of controls inside the list body,
+     above the column header. Every color and size comes from the pattern's tokens; keyboard, focus
+     and accessibility follow the web style. -->
+<link rel="stylesheet" href="../patterns/list-window/tokens.css">
+<style>
+  :root {
+    --page: #20262B;
+    --page-text: #B9C3CA;
+    --page-heading: var(--luna-list-color-text-row);
+  }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    background: var(--page);
+    color: var(--page-text);
+    font: 400 13px/20px var(--luna-list-font-family);
+  }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; color: var(--page-heading); font-size: 23px; line-height: 30px; }
+  .page-note { margin: 0 0 24px; }
+  .page-note a { color: #96C9EC; }
+
+  /* The window: chrome, a centered title, then the list body holding the tools, header and rows. */
+  .lw {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 364px;
+    min-width: 240px;
+    max-width: 100%;
+    height: 340px;
+    padding: 0 var(--luna-list-size-content-inset) var(--luna-list-size-content-inset);
+    overflow: hidden;
+    resize: horizontal;
+    background: var(--luna-list-color-window-chrome);
+    border: var(--luna-list-size-stroke) solid var(--luna-list-color-border);
+    font-family: var(--luna-list-font-family);
+    font-weight: var(--luna-list-font-weight);
+    font-size: var(--luna-list-font-size);
+    color: var(--luna-list-color-text-row);
+  }
+  .lw * { box-sizing: border-box; }
+  /* Resets at zero specificity, so the control rules below win without. */
+  :where(.lw) button { -webkit-appearance: none; appearance: none; margin: 0; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :where(.lw) button:disabled { opacity: 0.4; cursor: default; }
+  .lw :focus { outline: none; }
+  .lw :focus-visible { outline: var(--luna-list-size-stroke) solid var(--luna-list-footer-action-border); outline-offset: 1px; }
+  .lw [hidden] { display: none !important; }
+  .truncate { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .lw-title { flex: none; display: flex; align-items: center; justify-content: center; height: var(--luna-list-size-title-height); padding: 0 8px; }
+  .lw-title h2 { min-width: 0; margin: 0; font: inherit; color: var(--luna-list-color-text-title); }
+  .lw-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--luna-list-color-list-body); border: var(--luna-list-size-stroke) solid var(--luna-list-color-border); border-radius: var(--luna-list-size-radius); }
+
+  /* Top tools: one grid, so the rows line up. Only column 1 grows: the cluster spans 1-2, search is 1. */
+  .tools {
+    flex: none;
+    display: grid;
+    grid-template-columns: minmax(var(--luna-list-tools-height), 1fr) var(--luna-list-tools-fixed-width) var(--luna-list-tools-fixed-width) var(--luna-list-tools-height);
+    gap: var(--luna-list-tools-gap);
+    padding: calc(var(--luna-list-tools-inset) - var(--luna-list-size-stroke)) calc(var(--luna-list-tools-inset) - var(--luna-list-size-stroke)) var(--luna-list-tools-header-gap);
+  }
+  .tools > * { height: var(--luna-list-tools-height); min-width: 0; }
+  .tools .cluster { grid-column: 1 / 3; }
+
+  /* The light cluster: the one primary control on the dark body. A grid whose background is the
+     stroke color, with 1 px padding and 1 px gaps: the outline and both dividers come from that one
+     background, so the buttons carry no borders and every line is one stroke wide in any engine and at
+     any zoom. Grid items fill their cell, so the buttons are always the field height. */
+  .cluster {
+    display: grid;
+    grid-template-columns: calc(var(--luna-list-tools-height) - 2 * var(--luna-list-size-stroke)) minmax(0, 1fr) calc(var(--luna-list-tools-height) - 2 * var(--luna-list-size-stroke));
+    gap: var(--luna-list-size-stroke);
+    padding: var(--luna-list-size-stroke);
+    background: var(--luna-list-color-border);
+    border-radius: var(--luna-list-tools-radius);
+  }
+  .pbtn {
+    -webkit-appearance: none;
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--luna-list-tools-label-gap);
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-transform: uppercase;
+    font-weight: var(--luna-list-tools-font-weight);
+    background: var(--luna-list-tools-primary-fill);
+    color: var(--luna-list-tools-primary-text);
+  }
+  .pbtn.add { padding: 0 8px; }
+  .pbtn:first-child { border-radius: calc(var(--luna-list-tools-radius) - var(--luna-list-size-stroke)) 0 0 calc(var(--luna-list-tools-radius) - var(--luna-list-size-stroke)); }
+  .pbtn:last-child { border-radius: 0 calc(var(--luna-list-tools-radius) - var(--luna-list-size-stroke)) calc(var(--luna-list-tools-radius) - var(--luna-list-size-stroke)) 0; }
+  .pbtn:hover:not(:disabled) { background: var(--luna-list-tools-primary-fill-hover); }
+  /* Disabled (nothing before or after the current item): the fill stays; only the glyph and label dim. */
+  .pbtn:disabled { opacity: 1; color: var(--luna-list-tools-primary-text-disabled); }
+  .pbtn:focus-visible { position: relative; z-index: 1; }
+  .pbtn svg { display: block; flex: none; width: var(--luna-list-tools-arrow-glyph); height: var(--luna-list-tools-arrow-glyph); }
+  .pbtn.add svg { width: var(--luna-list-tools-plus-glyph); height: var(--luna-list-tools-plus-glyph); }
+  .lw.narrow .pbtn .label { display: none; }
+  .lw.narrow .pbtn.add { padding: 0; }
+
+  .readout { display: flex; align-items: center; justify-content: center; padding: 0 4px; overflow: hidden; white-space: nowrap; letter-spacing: 0.04em; background: var(--luna-list-tools-field); border: var(--luna-list-size-stroke) solid var(--luna-list-color-border); border-radius: var(--luna-list-tools-radius); color: var(--luna-list-color-current); }
+
+  .tbtn { display: inline-flex; align-items: center; justify-content: center; font-weight: var(--luna-list-tools-font-weight); background: var(--luna-list-tools-field); border: var(--luna-list-size-stroke) solid var(--luna-list-color-border); border-radius: var(--luna-list-tools-radius); color: var(--luna-list-tools-text); }
+  .tbtn:hover:not(:disabled), .tbtn[aria-expanded="true"] { color: var(--luna-list-tools-text-hover); }
+  .tbtn svg { display: block; width: 16px; height: 4px; }
+
+  .toggle { display: grid; grid-template-columns: 1fr 1fr; padding: calc(var(--luna-list-tools-toggle-inset) - var(--luna-list-size-stroke)); background: var(--luna-list-tools-field); border: var(--luna-list-size-stroke) solid var(--luna-list-color-border); border-radius: var(--luna-list-tools-radius); }
+  .toggle button { min-width: 0; font-size: var(--luna-list-tools-toggle-font-size); border-radius: var(--luna-list-tools-toggle-radius); font-weight: var(--luna-list-tools-font-weight); color: var(--luna-list-tools-text); text-transform: uppercase; white-space: nowrap; }
+  .toggle button:hover { color: var(--luna-list-tools-text-hover); }
+  .toggle button[aria-pressed="true"] { background: var(--luna-list-tools-toggle-selected); }
+  .toggle button:focus-visible { outline-offset: -1px; }
+
+  .search { position: relative; background: var(--luna-list-tools-field); border: var(--luna-list-size-stroke) solid var(--luna-list-color-border); border-radius: var(--luna-list-tools-radius); }
+  .search::before { content: ""; position: absolute; left: min(7px, calc((100% - 16px) / 2)); top: 5px; width: 16px; height: 16px; background: var(--luna-list-icon-search) center / contain no-repeat; pointer-events: none; }
+  .search input { width: 100%; height: 100%; padding: 0 8px 0 32px; border: 0; border-radius: inherit; background: transparent; color: var(--luna-list-color-text-row); font: inherit; outline: none; }
+  .search:focus-within { border-color: var(--luna-list-footer-action-border); }
+  /* Narrow window: while search has focus it takes the whole second row; the toggles and the menu step
+     aside until focus leaves it, so what is typed stays visible. */
+  .lw.compact .tools.searching .search { grid-column: 1 / -1; }
+  .lw.compact .tools.searching > .toggle, .lw.compact .tools.searching > #more { display: none; }
+
+  .panel { flex: none; margin: 0 calc(var(--luna-list-tools-inset) - var(--luna-list-size-stroke)) var(--luna-list-tools-header-gap); padding: 4px 8px; background: var(--luna-list-tools-field); border: var(--luna-list-size-stroke) solid var(--luna-list-color-border); border-radius: var(--luna-list-size-radius); color: var(--luna-list-color-text-detail); line-height: 20px; }
+
+  /* Column header: a stroke above and below, spanning the list body. */
+  .head, .row { display: grid; grid-template-columns: var(--luna-list-size-index-column) minmax(0, 1fr) 80px 64px; }
+  .head { flex: none; height: var(--luna-list-size-header-height); line-height: 25px; background: var(--luna-list-color-column-header); border-top: var(--luna-list-size-stroke) solid var(--luna-list-color-border); border-bottom: var(--luna-list-size-stroke) solid var(--luna-list-color-border); color: var(--luna-list-color-text-header); }
+  .head > span { min-width: 0; }
+  .head > span + span { border-left: var(--luna-list-size-stroke) solid var(--luna-list-color-border); padding-left: calc(var(--luna-list-size-cell-padding-left) - var(--luna-list-size-stroke)); }
+  .head .c-num { text-align: center; }
+  .head .c-name { padding-left: calc(var(--luna-list-size-name-inset) - var(--luna-list-size-stroke)); }
+  .rows { flex: 1; min-height: 0; overflow-y: auto; }
+  .row { height: var(--luna-list-size-row-height); line-height: var(--luna-list-size-row-height); cursor: default; }
+  .row[aria-selected="true"] { background: var(--luna-list-color-selected-row); }
+  .row > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .row .c-num { text-align: center; color: var(--luna-list-color-text-index); }
+  .row .c-name { display: flex; align-items: center; gap: var(--luna-list-chip-gap); padding-left: var(--luna-list-chip-inset); }
+  .lw .chip { flex: none; box-sizing: content-box; width: var(--luna-list-chip-fill); height: var(--luna-list-chip-fill); border: var(--luna-list-size-stroke) solid var(--luna-list-color-border); }
+  .row .c-loc, .row .c-len { padding: 0 var(--luna-list-size-cell-padding-right) 0 var(--luna-list-size-cell-padding-left); }
+  .row .c-len { color: var(--luna-list-color-text-detail); }
+  .row[aria-selected="true"] .c-loc { color: var(--luna-list-color-current); }
+</style>
+</head>
+<body>
+<main>
+  <h1>List window top tools</h1>
+  <p class="page-note">
+    Step with previous and next, add a marker, switch Bars / Time and Pos / A-Z, and filter with
+    search. Drag the window's right edge: only the add cluster and search change width. In a
+    narrow window the add label hides, and search takes the whole row while you type. Rules:
+    <a href="../patterns/list-window/GUIDE.md#top-tools">the list window guide</a>.
+  </p>
+
+  <section class="lw" id="lw" aria-labelledby="lw-title">
+    <div class="lw-title"><h2 id="lw-title" class="truncate">MARKERS (0)</h2></div>
+    <div class="lw-body">
+      <div class="tools" role="group" aria-label="Marker tools">
+        <div class="cluster" role="group" aria-label="Previous marker, add a marker, next marker">
+          <button type="button" class="pbtn" id="prev" aria-label="Previous marker" title="Previous marker"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.25 5 8.75 0.67v8.66z" fill="currentColor"/></svg></button>
+          <button type="button" class="pbtn add" id="add" aria-label="Add marker" title="Add a marker"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="2" fill="none"/></svg><span class="label">Marker</span></button>
+          <button type="button" class="pbtn" id="next" aria-label="Next marker" title="Next marker"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M8.75 5 1.25 0.67v8.66z" fill="currentColor"/></svg></button>
+        </div>
+        <span class="readout" title="Playhead position"><span class="vh">Playhead </span><span id="pos"></span></span>
+        <button type="button" class="tbtn" id="help" aria-label="Keyboard shortcuts" aria-expanded="false" aria-controls="help-panel" title="Keyboard shortcuts">?</button>
+        <div class="search"><input type="search" id="q" aria-label="Filter markers" autocomplete="off" spellcheck="false"></div>
+        <div class="toggle" role="group" aria-label="Show positions as" id="t-format">
+          <button type="button" data-v="bars" aria-pressed="true">Bars</button>
+          <button type="button" data-v="time" aria-pressed="false">Time</button>
+        </div>
+        <div class="toggle" role="group" aria-label="Sort by" id="t-sort">
+          <button type="button" data-v="pos" aria-pressed="true">Pos</button>
+          <button type="button" data-v="az" aria-pressed="false">A-Z</button>
+        </div>
+        <button type="button" class="tbtn" id="more" aria-label="More options" aria-expanded="false" aria-controls="more-panel" title="More options"><svg viewBox="0 0 16 4" aria-hidden="true"><circle cx="2" cy="2" r="2" fill="currentColor"/><circle cx="8" cy="2" r="2" fill="currentColor"/><circle cx="14" cy="2" r="2" fill="currentColor"/></svg></button>
+      </div>
+      <p class="panel" id="help-panel" hidden>Previous and next step through the markers and move the playhead; add puts a new one after the current marker.</p>
+      <p class="panel" id="more-panel" hidden>More options go here: a page's own menu.</p>
+      <div class="head" aria-hidden="true"><span class="c-num">#</span><span class="c-name">Name</span><span>Location</span><span>Length</span></div>
+      <div class="rows" id="rows" role="listbox" tabindex="0" aria-label="Markers"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const el = (id) => document.getElementById(id);
+  const BPM = 120;
+  const items = [
+    { id: 'm1', name: 'Intro', bar: 1, color: '#541F31' },
+    { id: 'm2', name: 'Verse 1', bar: 5, color: '#203617' },
+    { id: 'm3', name: 'Pre-chorus', bar: 13, color: '#51351D' },
+    { id: 'm4', name: 'Chorus 1', bar: 17, color: '#243755' },
+  ];
+  let current = 'm2';
+  let format = 'bars';
+  let sort = 'pos';
+  let filter = '';
+
+  const seconds = (bar) => (bar - 1) * 4 * 60 / BPM;
+  const fmt = (bar) => {
+    if (format === 'bars') return `${bar} | 1 | 000`;
+    const s = seconds(bar);
+    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(1).padStart(4, '0')}`;
+  };
+  const byPos = () => [...items].sort((a, b) => a.bar - b.bar);
+  const shown = () => {
+    const q = filter.trim().toLowerCase();
+    const list = sort === 'az' ? [...items].sort((a, b) => a.name.localeCompare(b.name)) : byPos();
+    return q ? list.filter((m) => m.name.toLowerCase().includes(q)) : list;
+  };
+
+  function render() {
+    const ordered = byPos();
+    const at = ordered.findIndex((m) => m.id === current);
+    el('lw-title').textContent = `MARKERS (${items.length})`;
+    el('pos').textContent = at >= 0 ? fmt(ordered[at].bar) : '';
+    el('prev').disabled = at <= 0;
+    el('next').disabled = at >= ordered.length - 1;
+    const rows = el('rows');
+    const nodes = shown().map((m) => {
+      const next = ordered[ordered.indexOf(m) + 1];
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.id = `row-${m.id}`;
+      row.setAttribute('role', 'option');
+      row.setAttribute('aria-selected', String(m.id === current));
+      row.dataset.id = m.id;
+      const cell = (cls, text) => { const s = document.createElement('span'); s.className = cls; if (text !== undefined) s.textContent = text; return s; };
+      const name = cell('c-name');
+      const chip = cell('chip');
+      chip.style.background = m.color;
+      name.append(chip, cell('', m.name));
+      row.append(cell('c-num', String(ordered.indexOf(m) + 1)), name, cell('c-loc', fmt(m.bar)), cell('c-len', next ? `${next.bar - m.bar} bars` : ''));
+      return row;
+    });
+    rows.replaceChildren(...nodes);
+    if (nodes.some((n) => n.dataset.id === current)) rows.setAttribute('aria-activedescendant', `row-${current}`);
+    else rows.removeAttribute('aria-activedescendant');
+  }
+
+  const step = (by) => {
+    const ordered = byPos();
+    const at = ordered.findIndex((m) => m.id === current);
+    const to = ordered[Math.max(0, Math.min(ordered.length - 1, at + by))];
+    if (to) current = to.id;
+    render();
+  };
+  el('prev').addEventListener('click', () => step(-1));
+  el('next').addEventListener('click', () => step(1));
+  el('add').addEventListener('click', () => {
+    const ordered = byPos();
+    const at = ordered.find((m) => m.id === current);
+    const nextBar = ordered[ordered.indexOf(at) + 1]?.bar;
+    const bar = nextBar ? at.bar + Math.max(1, Math.floor((nextBar - at.bar) / 2)) : (at?.bar ?? 0) + 4;
+    if (items.some((m) => m.bar === bar)) return;
+    const m = { id: `m${items.length + 1}-${bar}`, name: `Marker ${items.length + 1}`, bar, color: '#41254E' };
+    items.push(m);
+    current = m.id;
+    render();
+  });
+  for (const [id, set] of [['t-format', (v) => { format = v; }], ['t-sort', (v) => { sort = v; }]]) {
+    el(id).addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      for (const o of el(id).querySelectorAll('button')) o.setAttribute('aria-pressed', String(o === b));
+      set(b.dataset.v);
+      render();
+    });
+  }
+  el('q').addEventListener('input', (e) => { filter = e.target.value; render(); });
+  el('q').addEventListener('focus', () => document.querySelector('.tools').classList.add('searching'));
+  el('q').addEventListener('blur', () => document.querySelector('.tools').classList.remove('searching'));
+  for (const [btn, panel] of [['help', 'help-panel'], ['more', 'more-panel']]) {
+    el(btn).addEventListener('click', () => {
+      const open = el(panel).hidden;
+      el(panel).hidden = !open;
+      el(btn).setAttribute('aria-expanded', String(open));
+    });
+  }
+
+  // The list: a listbox; arrows, Home and End move the current marker. Other keys go on to LUNA.
+  el('rows').addEventListener('click', (e) => { const r = e.target.closest('.row'); if (r) { current = r.dataset.id; render(); } });
+  el('rows').addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+    const list = shown();
+    if (!list.length) return;
+    const at = list.findIndex((m) => m.id === current);
+    const to = { ArrowUp: Math.max(0, at - 1), ArrowDown: Math.min(list.length - 1, at + 1), Home: 0, End: list.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    current = list[to].id;
+    render();
+  });
+
+  // Space is a LUNA shortcut (the transport), and so is Space with Shift or Cmd/Ctrl. A browser
+  // activates a focused button on Space whatever the modifiers, so on a focused button the page
+  // claims every Space, on keydown and keyup, and activates the button once on release.
+  // Anywhere else Space goes on to LUNA.
+  let spaceButton = null;
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.isComposing) return;
+    if (e.code !== 'Space' || !(e.target instanceof HTMLButtonElement) || e.target.disabled) return;
+    e.preventDefault();
+    if (!e.repeat) spaceButton = e.target;
+  });
+  document.addEventListener('keyup', (e) => {
+    if (e.code !== 'Space' || !spaceButton) return;
+    e.preventDefault();
+    const target = spaceButton;
+    spaceButton = null;
+    if (target.isConnected && !target.disabled && document.activeElement === target) target.click();
+  });
+  document.addEventListener('focusout', (e) => { if (e.target === spaceButton) spaceButton = null; });
+  window.addEventListener('blur', () => { spaceButton = null; });
+
+  // The add label hides when the cluster is too narrow for it.
+  const windowEl = el('lw');
+  const fit = () => {
+    windowEl.classList.toggle('narrow', windowEl.clientWidth < 292);
+    windowEl.classList.toggle('compact', windowEl.clientWidth < 421);
+  };
+  if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(windowEl);
+  fit();
+
+  render();
+})();
+</script>
+</body>
+</html>

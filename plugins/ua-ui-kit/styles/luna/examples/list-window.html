@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List window example</title>
+<!-- Live example of the LUNA style's list window pattern. Every color, size and icon comes from its
+     tokens; do not hard-code values here. Keyboard, focus and accessibility follow the web style,
+     which the LUNA style does not override. -->
+<link rel="stylesheet" href="../patterns/list-window/tokens.css">
+<style>
+  :root {
+    --page: #20262B;
+    --page-text: #B9C3CA;
+    --page-heading: var(--luna-list-color-text-row);
+  }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    background: var(--page);
+    color: var(--page-text);
+    font: 400 13px/20px var(--luna-list-font-family);
+  }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; color: var(--page-heading); font-size: 23px; line-height: 30px; }
+  .page-note { margin: 0 0 24px; }
+  .page-note a { color: #96C9EC; }
+
+  /* ---- List window ---------------------------------------------------------------- */
+  .lw {
+    --value-w: 80px;
+    --detail-w: 81px;
+    --edge: calc(var(--luna-list-size-content-inset) - var(--luna-list-size-stroke));
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 352px; /* fits the footer's eight swatches per row, as in the guide */
+    height: 440px;
+    min-width: 260px;
+    min-height: 220px;
+    max-width: 100%;
+    padding: 0 var(--edge) var(--edge);
+    overflow: hidden;
+    resize: both;
+    background: var(--luna-list-color-window-chrome);
+    border: var(--luna-list-size-stroke) solid var(--luna-list-color-border);
+    font-family: var(--luna-list-font-family);
+    font-weight: var(--luna-list-font-weight);
+    font-size: var(--luna-list-font-size);
+    color: var(--luna-list-color-text-row);
+  }
+  .lw * { box-sizing: border-box; }
+  .truncate { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+  /* 01 Window chrome: the title band ends where the search field starts. */
+  .lw-title {
+    position: relative;
+    flex: none;
+    height: calc(var(--luna-list-size-title-height) - var(--luna-list-size-stroke));
+  }
+  .lw-title h2 {
+    margin: 0 29px;
+    padding-top: 8px;
+    font: inherit;
+    line-height: 17px;
+    text-align: center;
+    color: var(--luna-list-color-text-title);
+  }
+  .lw-close {
+    position: absolute;
+    top: 10px;
+    right: 8px;
+    width: 11px;
+    height: 11px;
+    padding: 0;
+    border: 0;
+    background: var(--luna-list-icon-close) center / contain no-repeat;
+    cursor: pointer;
+  }
+
+  /* 02 Search: magnifying glass only, no placeholder. */
+  .lw-search {
+    position: relative;
+    flex: none;
+    height: var(--luna-list-size-search-height);
+    background: var(--luna-list-color-search-field);
+    border: var(--luna-list-size-stroke) solid var(--luna-list-color-border);
+    border-radius: var(--luna-list-size-radius);
+  }
+  .lw-search::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 7px;
+    width: 16px;
+    height: 16px;
+    background: var(--luna-list-icon-search) center / contain no-repeat;
+    pointer-events: none;
+  }
+  .lw-search input {
+    width: 100%;
+    height: 100%;
+    padding: 0 8px 0 32px;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: var(--luna-list-color-text-row);
+    font: inherit;
+    outline: none;
+  }
+  .lw-search:focus-within { border-color: var(--luna-list-footer-action-border); }
+
+  /* List body: header and rows share one grid so labels line up with their cells. Value and
+     Detail keep the width they were given while there is room, and give way down to their
+     minimum before the list scrolls, so a narrower window never clips Detail. */
+  .lw-list {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    margin-top: var(--luna-list-size-search-list-gap);
+    overflow: hidden;
+    background: var(--luna-list-color-list-body);
+    border: var(--luna-list-size-stroke) solid var(--luna-list-color-border);
+    border-radius: var(--luna-list-size-radius);
+  }
+  .lw-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-color: var(--luna-list-color-window-chrome) transparent;
+  }
+  .lw-row, .lw-header {
+    display: grid;
+    grid-template-columns:
+      var(--luna-list-size-index-column)
+      minmax(var(--luna-list-size-name-column-min), 1fr)
+      minmax(var(--luna-list-size-data-column-min), var(--value-w))
+      minmax(var(--luna-list-size-data-column-min), var(--detail-w));
+  }
+
+  /* 03 Column header: 27 px including the list's top stroke, square bottom corners. */
+  .lw-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: calc(var(--luna-list-size-header-height) - var(--luna-list-size-stroke));
+    background: var(--luna-list-color-column-header);
+    border-bottom: var(--luna-list-size-stroke) solid var(--luna-list-color-border);
+    color: var(--luna-list-color-text-header);
+    line-height: 25px;
+  }
+  .lw-header > div { position: relative; min-width: 0; }
+  .lw-header .col-index { text-align: center; }
+  .lw-header .col-name,
+  .lw-header .col-value,
+  .lw-header .col-detail {
+    border-left: var(--luna-list-size-stroke) solid var(--luna-list-color-border);
+  }
+  /* Header text starts where its row text starts; the divider is part of the inset. */
+  .lw-header .col-name {
+    padding: 0 12px 0 calc(var(--luna-list-size-name-inset) - var(--luna-list-size-stroke));
+  }
+  .lw-header .col-value,
+  .lw-header .col-detail {
+    padding: 0 var(--luna-list-size-cell-padding-right) 0
+      calc(var(--luna-list-size-cell-padding-left) - var(--luna-list-size-stroke));
+  }
+  .resize {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -4px;
+    width: 7px;
+    cursor: col-resize;
+    touch-action: none;
+  }
+  /* Visible focus is the web style's, drawn in the LUNA style's colors. */
+  .resize:focus, #lw-rows:focus {
+    outline: var(--luna-list-size-stroke) solid var(--luna-list-footer-action-border);
+    outline-offset: calc(-1 * var(--luna-list-size-stroke));
+  }
+
+  /* 04 Repeated rows */
+  .lw-row {
+    height: var(--luna-list-size-row-height);
+    line-height: var(--luna-list-size-row-height);
+    cursor: default;
+  }
+  .lw-row[aria-selected="true"] { background: var(--luna-list-color-selected-row); }
+  .lw-row > div { min-width: 0; }
+  .lw-row .col-index { text-align: center; color: var(--luna-list-color-text-index); }
+  .lw-row .col-name {
+    display: flex;
+    align-items: center;
+    padding: 0 12px 0 var(--luna-list-chip-inset);
+  }
+  .chip {
+    flex: none;
+    box-sizing: content-box;
+    width: var(--luna-list-chip-fill);
+    height: var(--luna-list-chip-fill);
+    margin-right: var(--luna-list-chip-gap);
+    border: var(--luna-list-size-stroke) solid var(--luna-list-color-border);
+    border-radius: var(--luna-list-chip-radius);
+  }
+  .lw-row .col-value,
+  .lw-row .col-detail {
+    padding: 0 var(--luna-list-size-cell-padding-right) 0 var(--luna-list-size-cell-padding-left);
+  }
+  .lw-row .col-detail { color: var(--luna-list-color-text-detail); }
+  .lw-empty { padding: 0 12px; line-height: var(--luna-list-size-row-height); color: var(--luna-list-color-text-index); }
+
+  /* Tools footer: hugs its content, below the rows. */
+  .lw-footer { flex: none; }
+  .lw-footer h3 {
+    margin: 0;
+    height: var(--luna-list-size-header-height);
+    background: var(--luna-list-color-column-header);
+    border-top: var(--luna-list-size-stroke) solid var(--luna-list-color-border);
+    border-bottom: var(--luna-list-size-stroke) solid var(--luna-list-color-border);
+    font: inherit;
+    line-height: 25px;
+    text-align: center;
+    color: var(--luna-list-footer-heading);
+  }
+  /* Rows: labels 9 px from the body's edge, fields 16 px after the label column, text fields 4 px apart.
+     The sections (colors, a stepper, actions) sit 8 px from the fields, from each other and from the
+     bottom edge. */
+  .lw-field {
+    display: grid;
+    grid-template-columns: var(--luna-list-footer-label-column) minmax(0, 1fr);
+    column-gap: var(--luna-list-footer-label-gap);
+    padding: 0 calc(var(--luna-list-footer-inset) - var(--luna-list-size-stroke)) var(--luna-list-footer-row-gap);
+  }
+  .lw-field:first-of-type { padding-top: var(--luna-list-footer-heading-gap); }
+  .lw-field.section { padding-top: calc(var(--luna-list-footer-section-gap) - var(--luna-list-footer-row-gap)); }
+  .lw-field:last-child { padding-bottom: var(--luna-list-footer-section-gap); }
+  .lw-field > label, .lw-field > span {
+    line-height: var(--luna-list-size-row-height);
+    color: var(--luna-list-footer-label);
+  }
+  .lw-field:first-of-type > label { line-height: var(--luna-list-footer-field-height); }
+  .lw-field input {
+    min-width: 0;
+    height: var(--luna-list-footer-field-height);
+    padding: 0 12px 0 13px;
+    background: var(--luna-list-footer-field);
+    border: var(--luna-list-size-stroke) solid var(--luna-list-color-border);
+    border-radius: var(--luna-list-size-radius);
+    color: var(--luna-list-footer-label);
+    font: inherit;
+    outline: none;
+  }
+  .lw-field input:focus { border-color: var(--luna-list-footer-action-border); }
+  .wrap { display: flex; flex-wrap: wrap; align-content: flex-start; min-width: 0; }
+  /* Swatches: a 24 px fill with its 1 px stroke outside (26 px overall), 30 px apart; the first stroke
+     lines up with the field's left edge. */
+  .swatches { gap: calc(var(--luna-list-footer-swatch-gap) - 2 * var(--luna-list-size-stroke)); }
+  .swatch {
+    box-sizing: content-box;
+    width: var(--luna-list-footer-swatch-size);
+    height: var(--luna-list-footer-swatch-size);
+    padding: 0;
+    border: var(--luna-list-size-stroke) solid var(--luna-list-footer-swatch-border);
+    border-radius: 0;
+    cursor: pointer;
+  }
+  .swatch[aria-pressed="true"] { border-color: var(--luna-list-footer-swatch-selected-border); }
+  .actions { gap: var(--luna-list-footer-action-gap-row) var(--luna-list-footer-action-gap-column); }
+  .actions button {
+    height: var(--luna-list-footer-action-height);
+    padding: 0 10px;
+    background: var(--luna-list-footer-action);
+    border: var(--luna-list-size-stroke) solid var(--luna-list-footer-action-border);
+    border-radius: var(--luna-list-footer-action-radius);
+    color: var(--luna-list-footer-label);
+    font: inherit;
+    line-height: 26px;
+    cursor: pointer;
+  }
+  /* A dark stepper cluster (nudge): − / unit menu / +. Built like the light add cluster in the top tools
+     (one background draws the 1 px outline and dividers; the parts carry no borders), in the field color,
+     so on the dark body it reads as dark buttons, not as an action. */
+  .dcluster {
+    display: inline-grid;
+    justify-self: start;
+    grid-template-columns: calc(var(--luna-list-tools-height) - 2 * var(--luna-list-size-stroke)) calc(var(--luna-list-footer-stepper-unit-width) - 2 * var(--luna-list-size-stroke)) calc(var(--luna-list-tools-height) - 2 * var(--luna-list-size-stroke));
+    gap: var(--luna-list-size-stroke);
+    height: var(--luna-list-tools-height);
+    padding: var(--luna-list-size-stroke);
+    background: var(--luna-list-color-border);
+    border-radius: var(--luna-list-tools-radius);
+  }
+  .dcluster > * { height: 100%; min-width: 0; margin: 0; padding: 0; border: 0; background: var(--luna-list-tools-field); font: inherit; }
+  .dcluster > button { -webkit-appearance: none; appearance: none; display: flex; align-items: center; justify-content: center; color: var(--luna-list-footer-stepper-glyph); cursor: pointer; }
+  .dcluster > button:hover:not(:disabled) { color: var(--luna-list-tools-text-hover); }
+  .dcluster svg { display: block; width: var(--luna-list-footer-stepper-glyph-size); height: var(--luna-list-footer-stepper-glyph-size); }
+  .dcluster > :first-child { border-radius: calc(var(--luna-list-tools-radius) - var(--luna-list-size-stroke)) 0 0 calc(var(--luna-list-tools-radius) - var(--luna-list-size-stroke)); }
+  .dcluster > :last-child { border-radius: 0 calc(var(--luna-list-tools-radius) - var(--luna-list-size-stroke)) calc(var(--luna-list-tools-radius) - var(--luna-list-size-stroke)) 0; }
+  .dcluster > :focus-visible { position: relative; z-index: 1; }
+  /* The unit: a button showing the value centered in capitals, with the indicator, a right triangle, in
+     the lower-right corner. It opens the page's menu below, never the system's popup. */
+  .dcluster .unit { position: relative; color: var(--luna-list-footer-label); }
+  .dcluster .unit::after {
+    content: "";
+    position: absolute;
+    right: var(--luna-list-footer-stepper-indicator-inset);
+    bottom: var(--luna-list-footer-stepper-indicator-inset);
+    width: var(--luna-list-footer-stepper-indicator);
+    height: var(--luna-list-footer-stepper-indicator);
+    background: var(--luna-list-footer-stepper-glyph);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    pointer-events: none;
+  }
+  .dcluster .unit:hover:not(:disabled), .dcluster .unit[aria-expanded="true"] { color: var(--luna-list-tools-text-hover); }
+
+  /* The page's menu: the column header's surface, the list's stroke and radius, 26 px items with a
+     check column; the focused or hovered item takes the selected row's color. */
+  .lw-menu {
+    position: fixed;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+    background: var(--luna-list-color-column-header);
+    border: var(--luna-list-size-stroke) solid var(--luna-list-color-border);
+    border-radius: var(--luna-list-size-radius);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    font-family: var(--luna-list-font-family);
+    font-weight: var(--luna-list-font-weight);
+    font-size: var(--luna-list-font-size);
+  }
+  .lw-menu button {
+    -webkit-appearance: none;
+    appearance: none;
+    height: var(--luna-list-size-row-height);
+    margin: 0;
+    padding: 0 10px 0 4px;
+    border: 0;
+    border-radius: 2px;
+    background: none;
+    color: var(--luna-list-color-text-row);
+    font: inherit;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .lw-menu button:hover, .lw-menu button:focus { background: var(--luna-list-color-selected-row); outline: none; }
+  .lw-menu .ck { display: inline-block; width: 18px; text-align: center; }
+  .lw-footer :disabled { opacity: 0.4; cursor: default; }
+</style>
+</head>
+<body>
+<main>
+  <h1>List window with columns</h1>
+  <p class="page-note">
+    Drag the window's bottom-right corner to resize it, and the header dividers to resize
+    Value and Detail (or Tab to a divider and use the arrow keys). Click a row, or use the
+    arrow keys, Home and End, to select it. Rules:
+    <a href="../patterns/list-window/GUIDE.md">the list window guide</a>.
+  </p>
+
+  <section class="lw" aria-labelledby="lw-title">
+    <div class="lw-title">
+      <h2 id="lw-title" class="truncate">MARKERS (0)</h2>
+      <button class="lw-close" type="button" aria-label="Close"></button>
+    </div>
+
+    <div class="lw-search">
+      <input id="lw-search" type="search" aria-label="Search markers" autocomplete="off">
+    </div>
+
+    <div class="lw-list">
+      <div class="lw-scroll" id="lw-scroll">
+        <div class="lw-header">
+          <div class="col-index truncate">#</div>
+          <div class="col-name truncate">Name</div>
+          <div class="col-value truncate">Position<span class="resize" data-col="value" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize Position column"></span></div>
+          <div class="col-detail truncate">Length<span class="resize" data-col="detail" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize Length column"></span></div>
+        </div>
+        <div id="lw-rows" role="listbox" tabindex="0" aria-label="Markers"></div>
+      </div>
+
+      <div class="lw-footer">
+        <h3 class="truncate">Selected marker</h3>
+        <div class="lw-field">
+          <label for="lw-name">Name</label>
+          <input id="lw-name" type="text" autocomplete="off">
+        </div>
+        <div class="lw-field section colors">
+          <span id="lw-colors-label">Colors</span>
+          <div class="wrap swatches" id="lw-swatches" role="group" aria-labelledby="lw-colors-label"></div>
+        </div>
+        <div class="lw-field section">
+          <span id="lw-nudge-label">Nudge</span>
+          <div class="dcluster" role="group" aria-labelledby="lw-nudge-label">
+            <button type="button" id="lw-nudge-earlier" aria-label="Nudge earlier" title="Earlier"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 4h10v2H0z" fill="currentColor"/></svg></button>
+            <button type="button" class="unit" id="lw-nudge-unit" aria-haspopup="menu" aria-expanded="false" aria-label="Nudge amount: Beat">BEAT</button>
+            <button type="button" id="lw-nudge-later" aria-label="Nudge later" title="Later"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 4h10v2H0zM4 0h2v10H4z" fill="currentColor"/></svg></button>
+          </div>
+        </div>
+        <div class="lw-field section">
+          <span id="lw-actions-label">Actions</span>
+          <div class="wrap actions" role="group" aria-labelledby="lw-actions-label">
+            <button type="button" data-action="duplicate">Duplicate</button>
+            <button type="button" data-action="delete">Delete</button>
+            <button type="button" data-action="deselect">Deselect</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const css = getComputedStyle(document.documentElement);
+  const token = (name) => css.getPropertyValue(`--luna-list-${name}`).trim();
+  const palette = Array.from({ length: 16 }, (_, i) => token(`footer-palette-${String(i + 1).padStart(2, '0')}`));
+
+  let nextId = 1;
+  const make = (name, position, length, color) => ({ id: nextId++, name, position, length, color });
+  let items = [
+    make('Intro', '1.1.1', '00:08.0', 0),
+    make('Verse 1', '5.1.1', '00:16.0', 2),
+    make('Pre-chorus', '13.1.1', '00:08.0', 4),
+    make('Chorus 1', '17.1.1', '00:16.0', 9),
+    make('Verse 2 with a long name that truncates', '25.1.1', '00:16.0', 2),
+    make('Chorus 2', '33.1.1', '00:16.0', 9),
+    make('Bridge', '41.1.1', '00:12.0', 12),
+    make('Breakdown', '47.1.1', '00:04.0', 14),
+    make('Final chorus', '49.1.1', '00:24.0', 9),
+    make('Outro', '61.1.1', '00:10.0', 0),
+  ];
+  let selectedId = items[1].id;
+  let query = '';
+
+  const el = (id) => document.getElementById(id);
+  const rows = el('lw-rows');
+  const title = el('lw-title');
+  const nameField = el('lw-name');
+  const swatches = el('lw-swatches');
+  const actionButtons = document.querySelectorAll('.actions button');
+
+  const matches = (it) => {
+    const q = query.toLowerCase();
+    return !q || [it.name, it.position, it.length].some((v) => v.toLowerCase().includes(q));
+  };
+  // The footer acts on the selection, so the selected row is always shown: a search that would
+  // hide it clears the selection, and a rename keeps its row in view until the selection moves.
+  const visible = () => items.filter((it) => it.id === selectedId || matches(it));
+  const selected = () => items.find((it) => it.id === selectedId) ?? null;
+
+  function cell(cls) {
+    const div = document.createElement('div');
+    div.className = `${cls} truncate`;
+    return div;
+  }
+  const setText = (node, text) => { if (node.textContent !== text) node.textContent = text; };
+
+  // One row per marker id, kept across renders: a rename, recolor or selection change updates
+  // the row in place, and the list is re-laid only when which rows show, or their order, changes.
+  const rowsById = new Map();
+  const empty = Object.assign(document.createElement('div'), { className: 'lw-empty', textContent: 'No matches' });
+  function rowFor(it) {
+    let r = rowsById.get(it.id);
+    if (r) return r;
+    const row = document.createElement('div');
+    row.className = 'lw-row';
+    row.id = `lw-row-${it.id}`;
+    row.setAttribute('role', 'option');
+    row.dataset.id = it.id;
+    const name = document.createElement('div');
+    name.className = 'col-name';
+    const chip = document.createElement('span');
+    chip.className = 'chip';
+    const label = document.createElement('span');
+    label.className = 'truncate';
+    name.append(chip, label);
+    r = { row, chip, label, index: cell('col-index'), value: cell('col-value'), detail: cell('col-detail') };
+    row.append(r.index, name, r.value, r.detail);
+    rowsById.set(it.id, r);
+    return r;
+  }
+
+  function render() {
+    const shown = visible();
+    setText(title, `MARKERS (${shown.length})`);
+    const ids = new Set(items.map((it) => it.id));
+    for (const id of rowsById.keys()) if (!ids.has(id)) rowsById.delete(id);
+    const nodes = shown.map((it, i) => {
+      const r = rowFor(it);
+      setText(r.index, String(i + 1));
+      setText(r.label, it.name);
+      setText(r.value, it.position);
+      setText(r.detail, it.length);
+      r.chip.style.background = palette[it.color];
+      r.row.setAttribute('aria-selected', String(it.id === selectedId));
+      return r.row;
+    });
+    if (!nodes.length) nodes.push(empty);
+    const current = rows.children;
+    if (nodes.length !== current.length || nodes.some((n, i) => current[i] !== n)) rows.replaceChildren(...nodes);
+
+    // Focus stays on the listbox; the selected option is its active descendant.
+    const sel = selected();
+    if (sel) rows.setAttribute('aria-activedescendant', `lw-row-${sel.id}`);
+    else rows.removeAttribute('aria-activedescendant');
+    nameField.disabled = !sel;
+    if (document.activeElement !== nameField) nameField.value = sel?.name ?? '';
+    actionButtons.forEach((b) => { b.disabled = !sel; });
+    for (const id of ['lw-nudge-earlier', 'lw-nudge-unit', 'lw-nudge-later']) el(id).disabled = !sel;
+    swatchButtons.forEach((s, i) => {
+      s.disabled = !sel;
+      s.setAttribute('aria-pressed', String(sel?.color === i));
+    });
+  }
+
+  const swatchButtons = palette.map((color, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'swatch';
+    b.style.background = color;
+    b.setAttribute('aria-label', `Color ${i + 1}`);
+    b.addEventListener('click', () => { const s = selected(); if (s) { s.color = i; render(); } });
+    return b;
+  });
+  swatches.append(...swatchButtons);
+
+  rows.addEventListener('click', (e) => {
+    const row = e.target.closest('.lw-row');
+    if (row) { selectedId = Number(row.dataset.id); render(); }
+  });
+  // The listbox claims only the keys it handles, without modifiers; Escape, Space and
+  // everything else go on to the host (inside LUNA, its shortcuts). Deselect is a footer action.
+  rows.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+    const shown = visible();
+    if (!shown.length) return;
+    e.preventDefault();
+    const at = shown.findIndex((it) => it.id === selectedId);
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    const next = e.key === 'Home' ? 0
+      : e.key === 'End' ? shown.length - 1
+      : at < 0 ? 0 : Math.min(shown.length - 1, Math.max(0, at + step));
+    selectedId = shown[next].id;
+    render();
+    el(`lw-row-${selectedId}`)?.scrollIntoView({ block: 'nearest' });
+  });
+  el('lw-search').addEventListener('input', (e) => {
+    query = e.target.value;
+    const s = selected();
+    if (s && !matches(s)) selectedId = null;
+    render();
+  });
+  nameField.addEventListener('input', () => { const s = selected(); if (s) { s.name = nameField.value; render(); } });
+
+  // Nudge the selected item a bar or a beat earlier or later (4 beats to the bar), never before 1.1.1.
+  const nudge = (dir) => {
+    const s = selected();
+    if (!s) return;
+    const [bar, beat, tick] = s.position.split('.').map(Number);
+    const step = unit === 'bar' ? 4 : 1;
+    const beats = Math.max(0, (bar - 1) * 4 + (beat - 1) + dir * step);
+    s.position = `${Math.floor(beats / 4) + 1}.${(beats % 4) + 1}.${tick}`;
+    render();
+  };
+  // The unit opens the page's menu: a single choice, the current one checked and focused. Arrows, Home
+  // and End move; Enter or Space chooses; Escape or Tab closes and focus returns to the button.
+  let unit = 'beat';
+  const UNITS = [['bar', 'Bar'], ['beat', 'Beat']];
+  const unitButton = el('lw-nudge-unit');
+  let openMenu = null;
+  unitButton.addEventListener('mousedown', () => { if (openMenu) unitButton.dataset.justClosed = '1'; });
+  unitButton.addEventListener('click', () => {
+    if (unitButton.dataset.justClosed) { delete unitButton.dataset.justClosed; return; }
+    const m = document.createElement('div');
+    m.className = 'lw-menu';
+    m.setAttribute('role', 'menu');
+    m.setAttribute('aria-label', 'Nudge amount');
+    for (const [v, l] of UNITS) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.tabIndex = -1;
+      b.setAttribute('role', 'menuitemradio');
+      b.setAttribute('aria-checked', String(v === unit));
+      const ck = document.createElement('span');
+      ck.className = 'ck';
+      ck.textContent = v === unit ? '\u2713' : '';
+      b.append(ck, l.toUpperCase());
+      b.addEventListener('click', () => {
+        unit = v;
+        unitButton.textContent = l.toUpperCase();
+        unitButton.setAttribute('aria-label', `Nudge amount: ${l}`);
+        close();
+      });
+      m.append(b);
+    }
+    const r = unitButton.getBoundingClientRect();
+    m.style.minWidth = `${Math.round(r.width)}px`;
+    document.body.append(m);
+    m.style.top = `${Math.min(r.bottom + 4, innerHeight - m.offsetHeight - 6)}px`;
+    m.style.left = `${Math.max(6, Math.min(r.left, innerWidth - m.offsetWidth - 6))}px`;
+    unitButton.setAttribute('aria-expanded', 'true');
+    openMenu = m;
+    const items = [...m.querySelectorAll('button')];
+    (items.find((b) => b.getAttribute('aria-checked') === 'true') ?? items[0]).focus();
+    function close(refocus = true) {
+      m.remove();
+      openMenu = null;
+      unitButton.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('mousedown', off, true);
+      if (refocus) unitButton.focus();
+    }
+    function off(e) { if (!m.contains(e.target)) close(false); }
+    document.addEventListener('mousedown', off, true);
+    m.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+      const i = items.indexOf(document.activeElement);
+      const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); items[(to + items.length) % items.length].focus(); return; }
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+      if (e.key === 'Tab') close(false);
+    });
+  });
+  el('lw-nudge-earlier').addEventListener('click', () => nudge(-1));
+  el('lw-nudge-later').addEventListener('click', () => nudge(1));
+
+  document.querySelector('.actions').addEventListener('click', (e) => {
+    const action = e.target.closest('button')?.dataset.action;
+    const s = selected();
+    if (!action || !s) return;
+    if (action === 'duplicate') {
+      const copy = make(`${s.name} copy`, s.position, s.length, s.color);
+      items.splice(items.indexOf(s) + 1, 0, copy);
+      selectedId = copy.id;
+    } else if (action === 'delete') {
+      // The next shown row takes the selection, never one the search hides.
+      const shown = visible();
+      const at = shown.indexOf(s);
+      items.splice(items.indexOf(s), 1);
+      selectedId = (shown[at + 1] ?? shown[at - 1])?.id ?? null;
+    } else {
+      selectedId = null;
+    }
+    render();
+  });
+
+  // Space is a LUNA shortcut (the transport), and so is Space with Shift or Cmd/Ctrl. A browser
+  // activates a focused button on Space whatever the modifiers, so on a focused button the page
+  // claims every Space, on keydown and keyup, and activates the button once on release; otherwise
+  // one press would act twice. Anywhere else Space goes on to LUNA.
+  let spaceButton = null;
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.isComposing) return;
+    if (e.code !== 'Space' || !(e.target instanceof HTMLButtonElement) || e.target.disabled) return;
+    e.preventDefault();
+    if (!e.repeat) spaceButton = e.target;
+  });
+  document.addEventListener('keyup', (e) => {
+    if (e.code !== 'Space' || !spaceButton) return;
+    e.preventDefault();
+    const target = spaceButton;
+    spaceButton = null;
+    if (target.isConnected && !target.disabled && document.activeElement === target) target.click();
+  });
+  // A press whose button loses focus, or whose window loses focus, never activates later.
+  document.addEventListener('focusout', (e) => { if (e.target === spaceButton) spaceButton = null; });
+  window.addEventListener('blur', () => { spaceButton = null; });
+
+  // Value and Detail resize independently; Name keeps at least its minimum width. Each divider
+  // is a focusable separator: drag it, or use Left/Right (Home/End for the limits). It sits on
+  // the column's left edge, so moving it left widens the column. A resize starts from the
+  // column's shown width, which the grid narrows below the set width when the window is small.
+  // Widening against the limit keeps a wider set width, so the column grows back with the window.
+  const windowEl = document.querySelector('.lw');
+  const px = (v) => parseFloat(v);
+  const widthOf = (col) => windowEl.querySelector(`.lw-header .col-${col}`).getBoundingClientRect().width;
+  // Token sizes are fixed, so read them once; measure the list only when a resize starts.
+  const sizes = { min: px(token('size-data-column-min')), index: px(token('size-index-column')), name: px(token('size-name-column-min')) };
+  const limits = (col) => {
+    const other = col === 'value' ? 'detail' : 'value';
+    const room = rows.getBoundingClientRect().width - sizes.index - sizes.name - widthOf(other);
+    const set = px(getComputedStyle(windowEl).getPropertyValue(`--${col}-w`)) || 0;
+    return { min: sizes.min, max: Math.max(sizes.min, room), set };
+  };
+  const describe = (handle, now, { min, max }) => {
+    handle.setAttribute('aria-valuemin', String(Math.round(min)));
+    handle.setAttribute('aria-valuemax', String(Math.round(max)));
+    handle.setAttribute('aria-valuenow', String(Math.round(Math.max(min, Math.min(max, now)))));
+  };
+  const setWidth = (handle, width, bounds = limits(handle.dataset.col)) => {
+    const w = Math.round(Math.max(bounds.min, Math.min(bounds.max, width)));
+    // Held at the limit, the result only reflects the window's width: keep a wider set width.
+    const set = width >= bounds.max ? Math.max(w, bounds.set) : w;
+    windowEl.style.setProperty(`--${handle.dataset.col}-w`, `${set}px`);
+    describe(handle, w, bounds);
+  };
+  const DRAG_ENDS = ['pointerup', 'pointercancel', 'lostpointercapture'];
+  document.querySelectorAll('.resize').forEach((handle) => {
+    handle.addEventListener('pointerdown', (down) => {
+      if (down.button !== 0) return;
+      down.preventDefault();
+      handle.setPointerCapture(down.pointerId);
+      // Measure once per drag (nothing else resizes meanwhile); write at most once a frame.
+      const start = widthOf(handle.dataset.col);
+      const bounds = limits(handle.dataset.col);
+      let x = down.clientX;
+      let frame = 0;
+      const apply = () => { frame = 0; setWidth(handle, start - (x - down.clientX), bounds); };
+      const move = (e) => { x = e.clientX; if (!frame) frame = requestAnimationFrame(apply); };
+      // One drag ends on release, cancel or lost capture, whichever comes first.
+      const end = () => {
+        handle.removeEventListener('pointermove', move);
+        for (const type of DRAG_ENDS) handle.removeEventListener(type, end);
+      };
+      handle.addEventListener('pointermove', move);
+      for (const type of DRAG_ENDS) handle.addEventListener(type, end);
+    });
+    handle.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const step = e.shiftKey ? 1 : 8;
+      const bounds = limits(handle.dataset.col);
+      const now = widthOf(handle.dataset.col);
+      const next = { ArrowLeft: now + step, ArrowRight: now - step, Home: bounds.max, End: bounds.min }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      setWidth(handle, next, bounds);
+    });
+    // The shown width can change with the window, so report it when the divider gets focus.
+    const report = () => describe(handle, widthOf(handle.dataset.col), limits(handle.dataset.col));
+    handle.addEventListener('focus', report);
+    report();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "title": "LUNA",
+  "description": "The standard LUNA look, from the Add On designs: LUNA's dark surfaces, Helvetica Bold type, exact geometry and its interface patterns, so an Add On feels like part of LUNA.",
+  "extends": "web",
+  "decides": ["look", "layout"],
+  "admits": [
+    {
+      "feature": "grid",
+      "subfeatures": ["css.properties.display.grid", "css.properties.grid-template-columns"],
+      "reason": "LUNA's list patterns line column headers up with their cells in one grid. The LUNA style decides layout, so it admits grid for its patterns; native verification in LUNA's web views is still outstanding."
+    }
+  ]
+}

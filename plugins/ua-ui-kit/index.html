@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUNA ui-kit</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0;
+    padding: 2rem 1rem;
+    background: #20262B;
+    color: #B9C3CA;
+    font: 400 0.8125rem/1.5 Inter, system-ui, sans-serif;
+  }
+  main { max-width: 45rem; margin: 0 auto; }
+  h1 { margin: 0 0 0.5rem; color: #F0F5F8; font-size: 1.45rem; }
+  h2 { margin: 2rem 0 0.25rem; color: #F0F5F8; font-size: 1rem; }
+  ul { padding: 0; list-style: none; }
+  li { padding: 0.75rem 1rem; margin-bottom: 0.5rem; background: #171D22; border-radius: 0.5rem; }
+  a { color: #E5F5FF; font-weight: 700; }
+  a:focus { outline: 2px solid #96C9EC; outline-offset: 2px; }
+  .label { display: block; color: #96C9EC; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>LUNA ui-kit</h1>
+  <p>Working examples of every style. A style extends another and decides some topics; see
+    <a href="styles/README.md">styles/README.md</a>.</p>
+
+  <h2>LUNA <span class="label">EXTENDS WEB</span></h2>
+  <p><a href="styles/luna/STYLE.md">Style guide</a></p>
+  <ul>
+    <li>
+      <span class="label">INTERFACE PATTERNS / 01</span>
+      <a href="styles/luna/examples/list-window.html">List window with columns</a>
+      · <a href="styles/luna/patterns/list-window/GUIDE.md">guide</a>
+      <br>Resizable list with adjustable Value and Detail columns, search, and a tools footer.
+    </li>
+    <li>
+      <span class="label">INTERFACE PATTERNS / 01</span>
+      <a href="styles/luna/examples/list-window-title-buttons.html">List window title buttons</a>
+      · <a href="styles/luna/patterns/list-window/GUIDE.md#title-band-buttons">guide</a>
+      <br>Previous, add and next as one dark cluster, and help, in the list window's title band.
+    </li>
+    <li>
+      <span class="label">INTERFACE PATTERNS / 01</span>
+      <a href="styles/luna/examples/list-window-top-tools.html">List window top tools</a>
+      · <a href="styles/luna/patterns/list-window/GUIDE.md#top-tools">guide</a>
+      <br>Two rows of tools inside the list body: a light previous / add / next cluster, a position readout, search, toggles and a menu. Only the cluster and search grow.
+    </li>
+  </ul>
+
+  <h2>Web <span class="label">ROOT STYLE</span></h2>
+  <p><a href="styles/web/STYLE.md">Style guide</a> · <a href="styles/web/COMPATIBILITY.md">compatibility policy</a></p>
+  <ul>
+    <li>
+      <span class="label">DIAGNOSTIC</span>
+      <a href="styles/web/examples/web-compatibility.html">Web compatibility report</a>
+      <br>Probes which web features this browser or web view has; observations, not support policy.
+    </li>
+  </ul>
+</main>
+</body>
+</html>

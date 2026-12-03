@@ -1,0 +1,18 @@
+{
+  "name": "ua-ui-kit",
+  "version": "0.1.0",
+  "description": "Style LUNA Add Ons and other HTML views: the standard LUNA look or general web controls, layered so a style overrides the look and layout of the one it extends while keeping keyboard, accessibility, security, file, engine and lifecycle rules. Carries the styles, their design tokens and working examples, and the apply-style skill; use with the ua-luna-builder plugin",
+  "author": {
+    "name": "Universal Audio",
+    "url": "https://www.uaudio.com"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "luna",
+    "universal-audio",
+    "ui-kit",
+    "style",
+    "design-tokens",
+    "add-on"
+  ]
+}

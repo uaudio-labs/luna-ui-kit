@@ -1,0 +1,17 @@
+{
+  "name": "luna-ui-kit",
+  "interface": {
+    "displayName": "LUNA ui-kit"
+  },
+  "plugins": [
+    {
+      "name": "ua-ui-kit",
+      "source": "./plugins/ua-ui-kit",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

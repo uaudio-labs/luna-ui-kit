@@ -1,0 +1,8 @@
+{
+  "title": "Web",
+  "description": "General web controls for LUNA Add Ons and other HTML views: native controls, keyboard and focus, accessible names and states, portable layouts, overlays, rendering, security and files, and the web features LUNA's web views are known to support.",
+  "extends": null,
+  "decides": ["look", "layout", "compatibility", "keyboard", "accessibility", "security", "files", "engine", "lifecycle", "verification"],
+  "locks": ["keyboard", "accessibility", "security", "files", "engine", "lifecycle", "verification"],
+  "compatibility": "compatibility.json"
+}

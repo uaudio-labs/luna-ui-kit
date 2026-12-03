@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List window title buttons example</title>
+<!-- Live example of the list window pattern's title band buttons: a previous / add / next cluster
+     and a help button on the lighter window chrome. Every color and size comes from the pattern's
+     tokens; keyboard, focus and accessibility follow the web style. -->
+<link rel="stylesheet" href="../patterns/list-window/tokens.css">
+<style>
+  :root {
+    --page: #20262B;
+    --page-text: #B9C3CA;
+    --page-heading: var(--luna-list-color-text-row);
+  }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    background: var(--page);
+    color: var(--page-text);
+    font: 400 13px/20px var(--luna-list-font-family);
+  }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; color: var(--page-heading); font-size: 23px; line-height: 30px; }
+  .page-note { margin: 0 0 24px; }
+  .page-note a { color: #96C9EC; }
+
+  /* A list window cut down to its title band and a readout, so the buttons can be tried. */
+  .lw {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 420px;
+    min-width: 200px;
+    max-width: 100%;
+    padding: 0 calc(var(--luna-list-size-content-inset) - var(--luna-list-size-stroke)) calc(var(--luna-list-size-content-inset) - var(--luna-list-size-stroke));
+    overflow: hidden;
+    resize: horizontal;
+    background: var(--luna-list-color-window-chrome);
+    border: var(--luna-list-size-stroke) solid var(--luna-list-color-border);
+    font-family: var(--luna-list-font-family);
+    font-weight: var(--luna-list-font-weight);
+    font-size: var(--luna-list-font-size);
+    color: var(--luna-list-color-text-row);
+  }
+  .lw * { box-sizing: border-box; }
+  .truncate { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+  /* Title band: the title on the left, the buttons right-aligned and centered vertically. */
+  .lw-title {
+    display: flex;
+    align-items: center;
+    gap: var(--luna-list-title-button-gap);
+    height: var(--luna-list-size-title-height);
+    padding-left: 8px;
+  }
+  .lw-title h2 {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0 auto 0 0;
+    font: inherit;
+    color: var(--luna-list-color-text-title);
+  }
+
+  /* Title band buttons: dark, drawn like the search field, never the footer's blue action. */
+  .tb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--luna-list-title-button-label-gap);
+    flex: none;
+    height: var(--luna-list-title-button-height);
+    min-width: var(--luna-list-title-button-height);
+    padding: 0 var(--luna-list-title-button-padding);
+    background: var(--luna-list-title-button-fill);
+    border: var(--luna-list-size-stroke) solid var(--luna-list-title-button-border);
+    border-radius: var(--luna-list-title-button-radius);
+    color: var(--luna-list-title-button-text);
+    font: inherit;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tb.icon { width: var(--luna-list-title-button-height); padding: 0; }
+  .tb svg { display: block; flex: none; width: var(--luna-list-title-button-glyph); height: var(--luna-list-title-button-glyph); }
+  .tb:hover:not(:disabled) { background: var(--luna-list-title-button-fill-hover); color: var(--luna-list-title-button-text-hover); }
+  .tb:disabled { opacity: 0.4; cursor: default; }
+  /* Visible focus is the web style's, drawn in the LUNA style's colors. */
+  .tb:focus { outline: none; }
+  .tb:focus-visible { position: relative; z-index: 1; outline: var(--luna-list-size-stroke) solid var(--luna-list-footer-action-border); outline-offset: 1px; }
+
+  /* A cluster: buttons touch and share one divider; only its outer corners are rounded. */
+  .cluster { display: inline-flex; flex: none; }
+  .cluster > .tb { border-radius: 0; }
+  .cluster > .tb + .tb { margin-left: calc(-1 * var(--luna-list-size-stroke)); }
+  .cluster > :first-child { border-radius: var(--luna-list-title-button-radius) 0 0 var(--luna-list-title-button-radius); }
+  .cluster > :last-child { border-radius: 0 var(--luna-list-title-button-radius) var(--luna-list-title-button-radius) 0; }
+  /* Narrow window: the label hides and the glyph stays. */
+  .lw.narrow .tb .label { display: none; }
+  .lw.narrow .tb.labeled { width: var(--luna-list-title-button-height); padding: 0; }
+
+  .lw-body {
+    padding: 8px 12px;
+    background: var(--luna-list-color-list-body);
+    border: var(--luna-list-size-stroke) solid var(--luna-list-color-border);
+    border-radius: var(--luna-list-size-radius);
+    line-height: var(--luna-list-size-row-height);
+  }
+  .lw-body .detail { color: var(--luna-list-color-text-detail); }
+  .lw-help { margin: 0 0 var(--luna-list-size-search-list-gap); padding: 4px 12px; background: var(--luna-list-color-list-body); border: var(--luna-list-size-stroke) solid var(--luna-list-color-border); border-radius: var(--luna-list-size-radius); color: var(--luna-list-color-text-detail); line-height: var(--luna-list-size-row-height); }
+</style>
+</head>
+<body>
+<main>
+  <h1>List window title buttons</h1>
+  <p class="page-note">
+    Use the previous, add and next buttons and help in the title band, with the mouse or with
+    Tab, Enter and Space. Drag the window's right edge to make it narrow: the add button's label
+    hides and its glyph stays. Rules:
+    <a href="../patterns/list-window/GUIDE.md#title-band-buttons">the list window guide</a>.
+  </p>
+
+  <section class="lw" id="lw" aria-labelledby="lw-title">
+    <div class="lw-title">
+      <h2 id="lw-title" class="truncate">MARKERS (0)</h2>
+      <div class="cluster" role="group" aria-label="Add a marker, previous and next marker">
+        <button type="button" class="tb icon" id="prev" aria-label="Previous marker" title="Previous marker"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.5 2.2v7.6L3 6z" fill="currentColor"/></svg></button>
+        <button type="button" class="tb labeled" id="add" aria-label="Add marker" title="Add a marker"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M4 1v6M1 4h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg><span class="label">Marker</span></button>
+        <button type="button" class="tb icon" id="next" aria-label="Next marker" title="Next marker"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9 6z" fill="currentColor"/></svg></button>
+      </div>
+      <button type="button" class="tb icon" id="help" aria-label="Keyboard shortcuts" aria-expanded="false" aria-controls="lw-help" title="Keyboard shortcuts">?</button>
+    </div>
+    <p class="lw-help" id="lw-help" hidden>Previous and next step through the markers; add puts a new one after the current marker.</p>
+    <div class="lw-body" aria-live="polite"><span class="detail">Current:</span> <span id="current"></span></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const el = (id) => document.getElementById(id);
+  const names = ['Intro', 'Verse 1', 'Pre-chorus', 'Chorus 1'];
+  let at = 1;
+
+  function render() {
+    el('lw-title').textContent = `MARKERS (${names.length})`;
+    el('current').textContent = names[at] ?? 'None';
+    el('prev').disabled = at <= 0;
+    el('next').disabled = at >= names.length - 1;
+  }
+
+  el('prev').addEventListener('click', () => { at = Math.max(0, at - 1); render(); });
+  el('next').addEventListener('click', () => { at = Math.min(names.length - 1, at + 1); render(); });
+  el('add').addEventListener('click', () => { names.splice(at + 1, 0, `Marker ${names.length + 1}`); at += 1; render(); });
+  el('help').addEventListener('click', () => {
+    const open = el('lw-help').hidden;
+    el('lw-help').hidden = !open;
+    el('help').setAttribute('aria-expanded', String(open));
+  });
+
+  // Space is a LUNA shortcut (the transport), and so is Space with Shift or Cmd/Ctrl. A browser
+  // activates a focused button on Space whatever the modifiers, so on a focused button the page
+  // claims every Space, on keydown and keyup, and activates the button once on release.
+  // Anywhere else Space goes on to LUNA.
+  let spaceButton = null;
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.isComposing) return;
+    if (e.code !== 'Space' || !(e.target instanceof HTMLButtonElement) || e.target.disabled) return;
+    e.preventDefault();
+    if (!e.repeat) spaceButton = e.target;
+  });
+  document.addEventListener('keyup', (e) => {
+    if (e.code !== 'Space' || !spaceButton) return;
+    e.preventDefault();
+    const target = spaceButton;
+    spaceButton = null;
+    if (target.isConnected && !target.disabled && document.activeElement === target) target.click();
+  });
+  document.addEventListener('focusout', (e) => { if (e.target === spaceButton) spaceButton = null; });
+  window.addEventListener('blur', () => { spaceButton = null; });
+
+  // The label hides when the window is too narrow for the title and the full cluster.
+  const windowEl = el('lw');
+  const fit = () => windowEl.classList.toggle('narrow', windowEl.clientWidth < 260);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(windowEl);
+  fit();
+
+  render();
+})();
+</script>
+</body>
+</html>

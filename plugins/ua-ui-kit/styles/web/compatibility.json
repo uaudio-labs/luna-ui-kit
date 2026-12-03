@@ -1,0 +1,2101 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate; native release gates incomplete",
+  "sdkVersion": "3.1.1",
+  "minimumLunaVersion": "3.1.1",
+  "sources": {
+    "modernWebGuidance": {
+      "revision": "0de95f41c0cb075ef5da691fdf0fa973e6c637f6",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance-src"
+    },
+    "mdnBrowserCompatData": "8.1.7",
+    "webFeatures": "3.45.0"
+  },
+  "policyDefinitions": {
+    "baseline": "Existing conservative authoring primitive; does not establish an OS/runtime floor or certify a native profile. Only listed subfeatures are in scope.",
+    "optional with verified fallback": "Cosmetic enhancement only. Default path must remain usable and be tested with the enhancement unavailable; no expanded host audience.",
+    "excluded/unverified": "Do not depend on this feature in generated Add Ons. A presence result cannot admit it.",
+    "admitted by style": "Excluded or unverified in this map, but admitted by a style that decides layout or compatibility, for that style's own patterns, with the reason in its style.json admits. The portable path stays required everywhere else."
+  },
+  "hostProfiles": [
+    {
+      "id": "native-macos",
+      "engineFamily": "system WKWebView/WebKit",
+      "lunaMinimum": "3.1.1",
+      "approvedOsFloor": null,
+      "approvedRuntimeFloor": null,
+      "floorEvidence": "unresolved; must be supplied by product/release owner",
+      "currentApprovedProfile": null,
+      "nativeEvidence": "not-run",
+      "targets": [
+        "window",
+        "browser",
+        "editor",
+        "app"
+      ],
+      "publishedProductOsSupport": {
+        "families": [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "26"
+        ],
+        "source": "https://help.uaudio.com/hc/en-us/articles/360041532932-LUNA-System-Requirements",
+        "retrieved": "2026-11-12",
+        "sourceUpdated": "2026-07-21",
+        "limitation": "does not identify a tested Builder/runtime profile"
+      }
+    },
+    {
+      "id": "native-windows",
+      "engineFamily": "installed WebView2 runtime",
+      "lunaMinimum": "3.1.1",
+      "approvedOsFloor": null,
+      "approvedRuntimeFloor": null,
+      "floorEvidence": "unresolved; must be supplied by product/release owner",
+      "currentApprovedProfile": null,
+      "nativeEvidence": "not-run",
+      "targets": [
+        "window",
+        "browser",
+        "editor",
+        "app"
+      ],
+      "publishedProductOsSupport": {
+        "families": [
+          "Windows 10 64-bit",
+          "Windows 11"
+        ],
+        "source": "https://help.uaudio.com/hc/en-us/articles/360041532932-LUNA-System-Requirements",
+        "retrieved": "2026-11-12",
+        "sourceUpdated": "2026-07-21",
+        "limitation": "does not identify a tested WebView2 runtime or exact Windows build"
+      }
+    },
+    {
+      "id": "browser-development",
+      "engineFamily": "independently selected browser; not native LUNA",
+      "lunaMinimum": "3.1.1",
+      "approvedOsFloor": null,
+      "approvedRuntimeFloor": null,
+      "floorEvidence": "unresolved; must be supplied by product/release owner",
+      "currentApprovedProfile": null,
+      "nativeEvidence": "not-run",
+      "targets": [
+        "window",
+        "browser",
+        "editor",
+        "app"
+      ]
+    }
+  ],
+  "excludedCategories": [
+    "unfinished or draft upstream guides",
+    "origin trials",
+    "volatile/experimental upstream features",
+    "WebMCP",
+    "browser AI",
+    "PWA/service workers",
+    "browser Web MIDI",
+    "native version reporting API",
+    "shared UI library"
+  ],
+  "features": [
+    {
+      "id": "input-range",
+      "policy": "baseline",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/forms/slider/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "html.elements.input.type_range"
+      ],
+      "evidence": [
+        {
+          "key": "html.elements.input.type_range",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/input/range",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "4"
+            },
+            "edge": {
+              "version_added": "12"
+            },
+            "firefox": {
+              "version_added": "23"
+            },
+            "safari": {
+              "version_added": "3.1"
+            }
+          }
+        }
+      ],
+      "restrictions": "Use a labeled native input with Luna.bindRange; do not require vertical orientation, tick marks or typed CSS attr.",
+      "fallback": "STYLE.md#controls",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "input-checkbox",
+      "policy": "baseline",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/forms/switch/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "html.elements.input.type_checkbox"
+      ],
+      "evidence": [
+        {
+          "key": "html.elements.input.type_checkbox",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/input/checkbox",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "1"
+            },
+            "edge": {
+              "version_added": "12"
+            },
+            "firefox": {
+              "version_added": "1"
+            },
+            "safari": {
+              "version_added": "1"
+            }
+          }
+        }
+      ],
+      "restrictions": "Use checkbox state or a button with aria-pressed; no dependency on the switch attribute.",
+      "fallback": "STYLE.md#controls",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "button",
+      "policy": "baseline",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/ui-components/toolbar/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "html.elements.button"
+      ],
+      "evidence": [
+        {
+          "key": "html.elements.button",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/button",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "1"
+            },
+            "edge": {
+              "version_added": "12"
+            },
+            "firefox": {
+              "version_added": "1"
+            },
+            "safari": {
+              "version_added": "1"
+            }
+          }
+        }
+      ],
+      "restrictions": "Use native buttons and let their Enter/Space activation work.",
+      "fallback": "STYLE.md#controls",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "label",
+      "policy": "baseline",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/accessibility/accessibility/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "html.elements.label"
+      ],
+      "evidence": [
+        {
+          "key": "html.elements.label",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/label",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "1"
+            },
+            "edge": {
+              "version_added": "12"
+            },
+            "firefox": {
+              "version_added": "1"
+            },
+            "safari": {
+              "version_added": "\u22644"
+            }
+          }
+        }
+      ],
+      "restrictions": "Associate visible names and expose formatted control values.",
+      "fallback": "STYLE.md#controls",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "dom",
+      "policy": "baseline",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/security/security/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "api.Node.textContent"
+      ],
+      "evidence": [
+        {
+          "key": "api.Node.textContent",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Node/textContent",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "1"
+            },
+            "edge": {
+              "version_added": "12"
+            },
+            "firefox": {
+              "version_added": "1"
+            },
+            "safari": {
+              "version_added": "3"
+            }
+          }
+        }
+      ],
+      "restrictions": "Insert user-controlled strings as text, never parse them as HTML.",
+      "fallback": "STYLE.md#security-and-files",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "keyboard-events",
+      "policy": "baseline",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/forms/ime-safe-enter-submit/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "api.KeyboardEvent.isComposing"
+      ],
+      "evidence": [
+        {
+          "key": "api.KeyboardEvent.isComposing",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/KeyboardEvent/isComposing",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "56"
+            },
+            "edge": {
+              "version_added": "79"
+            },
+            "firefox": {
+              "version_added": "31"
+            },
+            "safari": {
+              "notes": "The events for the keystroke that completes an IME composition session fire out of order, causing confusing <code>isComposing</code> values. The <code>keydown</code> and <code>input</code> events dispatch after the <code>compositionend</code> event fires instead of before. Consequently, the <code>isComposing</code> value is unexpectedly <code>false</code> instead of <code>true</code>. Events fired earlier in the session are unaffected. See <a href=\"https://webkit.org/b/165004\">bug 165004</a> and <a href=\"https://webkit.org/b/317127\">bug 317127</a>.",
+              "partial_implementation": true,
+              "version_added": "10.1"
+            }
+          }
+        }
+      ],
+      "restrictions": "Claim only handled keys. Track compositionstart/end as well as isComposing.",
+      "fallback": "STYLE.md#keyboard",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "composition-events",
+      "policy": "baseline",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/forms/ime-safe-enter-submit/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "api.Element.compositionstart_event",
+        "api.Element.compositionend_event"
+      ],
+      "evidence": [
+        {
+          "key": "api.Element.compositionstart_event",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Element/compositionstart_event",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "15"
+            },
+            "edge": {
+              "version_added": "12"
+            },
+            "firefox": {
+              "version_added": "9"
+            },
+            "safari": {
+              "version_added": "5"
+            }
+          }
+        },
+        {
+          "key": "api.Element.compositionend_event",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Element/compositionend_event",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "15"
+            },
+            "edge": {
+              "version_added": "12"
+            },
+            "firefox": {
+              "version_added": "9"
+            },
+            "safari": {
+              "version_added": "5"
+            }
+          }
+        }
+      ],
+      "restrictions": "Enter during composition must not submit or take a host shortcut.",
+      "fallback": "STYLE.md#keyboard",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "pointer-events-api",
+      "policy": "baseline",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/ui-behaviors/drag/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "api.Element.setPointerCapture",
+        "api.Element.lostpointercapture_event",
+        "api.Element.pointercancel_event"
+      ],
+      "evidence": [
+        {
+          "key": "api.Element.setPointerCapture",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Element/setPointerCapture",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "55"
+            },
+            "edge": {
+              "version_added": "12"
+            },
+            "firefox": {
+              "notes": "Before Firefox 82, <code>setPointerCapture()</code> throws <code>InvalidPointerId</code> for an invalid <code>pointerId</code> argument. From Firefox 82, it throws <a href=\"https://w3c.github.io/pointerevents/#setting-pointer-capture\">the specified</a> <code>NotFoundError</code> exception. See <a href=\"https://bugzil.la/1662124\">bug 1662124</a>.",
+              "version_added": "59"
+            },
+            "safari": {
+              "version_added": "13"
+            }
+          }
+        },
+        {
+          "key": "api.Element.lostpointercapture_event",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Element/lostpointercapture_event",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "57"
+            },
+            "edge": {
+              "version_added": "17"
+            },
+            "firefox": {
+              "version_added": "59"
+            },
+            "safari": {
+              "version_added": "13"
+            }
+          }
+        },
+        {
+          "key": "api.Element.pointercancel_event",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Element/pointercancel_event",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "55"
+            },
+            "edge": [
+              {
+                "version_added": "12"
+              },
+              {
+                "prefix": "ms",
+                "version_added": "12",
+                "version_last": "18",
+                "version_removed": "79"
+              }
+            ],
+            "firefox": {
+              "version_added": "59"
+            },
+            "safari": {
+              "version_added": "13"
+            }
+          }
+        }
+      ],
+      "restrictions": "Use SDK bindings; cancellation, blur and disposal release the touch. Native behavior still requires testing.",
+      "fallback": "STYLE.md#controls",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "flexbox",
+      "policy": "baseline",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/css/css-layout/guide.md",
+        "guides/css/responsive-design/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "css.properties.display.flex",
+        "css.properties.flex-wrap"
+      ],
+      "evidence": [
+        {
+          "key": "css.properties.display.flex",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": null,
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": [
+              {
+                "version_added": "29"
+              },
+              {
+                "prefix": "-webkit-",
+                "version_added": "21"
+              }
+            ],
+            "edge": {
+              "version_added": "12"
+            },
+            "firefox": {
+              "notes": "Firefox 28 added multi-line flexbox support.",
+              "version_added": "20"
+            },
+            "safari": [
+              {
+                "version_added": "9"
+              },
+              {
+                "prefix": "-webkit-",
+                "version_added": "7"
+              }
+            ]
+          }
+        },
+        {
+          "key": "css.properties.flex-wrap",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-wrap",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": [
+              {
+                "version_added": "29"
+              },
+              {
+                "prefix": "-webkit-",
+                "version_added": "21"
+              }
+            ],
+            "edge": {
+              "version_added": "12"
+            },
+            "firefox": {
+              "version_added": "28"
+            },
+            "safari": [
+              {
+                "version_added": "9"
+              },
+              {
+                "prefix": "-webkit-",
+                "version_added": "7"
+              }
+            ]
+          }
+        }
+      ],
+      "restrictions": "Use min-width:0/min-height:0, wrapping and explicit scroll regions. Never hide an essential action.",
+      "fallback": "STYLE.md#layouts",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "request-animation-frame",
+      "policy": "baseline",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/performance/interactions-in-complex-layouts/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "api.Window.requestAnimationFrame",
+        "api.Window.cancelAnimationFrame"
+      ],
+      "evidence": [
+        {
+          "key": "api.Window.requestAnimationFrame",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Window/requestAnimationFrame",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": [
+              {
+                "version_added": "24"
+              },
+              {
+                "prefix": "webkit",
+                "version_added": "10"
+              }
+            ],
+            "edge": {
+              "notes": "Before version 17, Edge does not reliably fire <code>requestAnimationFrame</code> before the paint cycle.",
+              "version_added": "12"
+            },
+            "firefox": [
+              {
+                "notes": "Callback parameter is a <code>DOMHighResTimestamp</code>. This means ten microsecond precision and zero time as <code>performance.now()</code>.",
+                "version_added": "23"
+              },
+              {
+                "notes": "Callback parameter is a <code>DOMTimestamp</code>. This means millisecond precision and zero time as <code>Date.now()</code>.",
+                "prefix": "moz",
+                "version_added": "11",
+                "version_last": "41",
+                "version_removed": "42"
+              },
+              {
+                "notes": "Could be called with no input parameters.",
+                "prefix": "moz",
+                "version_added": "4",
+                "version_last": "10",
+                "version_removed": "11"
+              }
+            ],
+            "safari": [
+              {
+                "version_added": "7"
+              },
+              {
+                "prefix": "webkit",
+                "version_added": "6"
+              }
+            ]
+          }
+        },
+        {
+          "key": "api.Window.cancelAnimationFrame",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Window/cancelAnimationFrame",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "24"
+            },
+            "edge": {
+              "version_added": "12"
+            },
+            "firefox": [
+              {
+                "version_added": "23"
+              },
+              {
+                "prefix": "moz",
+                "version_added": "11",
+                "version_last": "22",
+                "version_removed": "23"
+              }
+            ],
+            "safari": [
+              {
+                "version_added": "7"
+              },
+              {
+                "prefix": "webkit",
+                "version_added": "6",
+                "version_last": "6",
+                "version_removed": "7"
+              }
+            ]
+          }
+        }
+      ],
+      "restrictions": "Presentation only. Hidden RAF pauses; never use it as the musical clock.",
+      "fallback": "STYLE.md#rendering-and-lifecycle",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "page-visibility",
+      "policy": "baseline",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/performance/efficient-background-processing/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "api.Document.hidden",
+        "api.Document.visibilitychange_event"
+      ],
+      "evidence": [
+        {
+          "key": "api.Document.hidden",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Document/hidden",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": [
+              {
+                "version_added": "33"
+              },
+              {
+                "prefix": "webkit",
+                "version_added": "13"
+              }
+            ],
+            "edge": {
+              "version_added": "12"
+            },
+            "firefox": [
+              {
+                "notes": "Since Firefox 56 it also returns <code>true</code> on macOS when the window is completely hidden by another non-translucent application.",
+                "version_added": "18"
+              },
+              {
+                "prefix": "moz",
+                "version_added": "10",
+                "version_last": "51",
+                "version_removed": "52"
+              }
+            ],
+            "safari": {
+              "version_added": "7"
+            }
+          }
+        },
+        {
+          "key": "api.Document.visibilitychange_event",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Document/visibilitychange_event",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": [
+              {
+                "version_added": "62"
+              },
+              {
+                "notes": "The <code>onvisibilitychange</code> event handler property is not supported.",
+                "partial_implementation": true,
+                "prefix": "webkit",
+                "version_added": "13"
+              },
+              {
+                "notes": "The <code>onvisibilitychange</code> event handler property is not supported.",
+                "partial_implementation": true,
+                "version_added": "33",
+                "version_last": "61",
+                "version_removed": "62"
+              }
+            ],
+            "edge": [
+              {
+                "version_added": "18"
+              },
+              {
+                "notes": "The <code>onvisibilitychange</code> event handler property is not supported.",
+                "partial_implementation": true,
+                "version_added": "12",
+                "version_last": "17",
+                "version_removed": "18"
+              }
+            ],
+            "firefox": {
+              "version_added": "56"
+            },
+            "safari": [
+              {
+                "version_added": "14.1"
+              },
+              {
+                "notes": "Doesn't fire the <code>visibilitychange</code> event when navigating away from a document, so also include code to check for the <code>pagehide</code> event (which does fire for that case in all current browsers). See <a href=\"https://webkit.org/b/116769\">bug 116769</a>, <a href=\"https://webkit.org/b/151234\">bug 151234</a>, <a href=\"https://webkit.org/b/151610\">bug 151610</a>, and <a href=\"https://webkit.org/b/194897\">bug 194897</a>.",
+                "partial_implementation": true,
+                "version_added": "14",
+                "version_last": "14",
+                "version_removed": "14.1"
+              },
+              {
+                "notes": [
+                  "Doesn't fire the <code>visibilitychange</code> event when navigating away from a document, so also include code to check for the <code>pagehide</code> event (which does fire for that case in all current browsers). See <a href=\"https://webkit.org/b/116769\">bug 116769</a>, <a href=\"https://webkit.org/b/151234\">bug 151234</a>, <a href=\"https://webkit.org/b/151610\">bug 151610</a>, and <a href=\"https://webkit.org/b/194897\">bug 194897</a>.",
+                  "Before Safari 14, the event does not bubble, so <code>document.addEventListener('visibilitychange', ...)</code> works, but <code>window.addEventListener('visibilitychange', ...)</code> does not."
+                ],
+                "partial_implementation": true,
+                "version_added": "10.1",
+                "version_last": "13.1",
+                "version_removed": "14"
+              },
+              {
+                "notes": [
+                  "Doesn't fire the <code>visibilitychange</code> event when navigating away from a document, so also include code to check for the <code>pagehide</code> event (which does fire for that case in all current browsers). See <a href=\"https://webkit.org/b/116769\">bug 116769</a>, <a href=\"https://webkit.org/b/151234\">bug 151234</a>, <a href=\"https://webkit.org/b/151610\">bug 151610</a>, and <a href=\"https://webkit.org/b/194897\">bug 194897</a>.",
+                  "Before Safari 14, the event does not bubble, so <code>document.addEventListener('visibilitychange', ...)</code> works, but <code>window.addEventListener('visibilitychange', ...)</code> does not.",
+                  "The <code>onvisibilitychange</code> event handler property is not supported."
+                ],
+                "partial_implementation": true,
+                "version_added": "7",
+                "version_last": "10",
+                "version_removed": "10.1"
+              }
+            ]
+          }
+        }
+      ],
+      "restrictions": "Reduce visual work while hidden, keep intentional engine work; unload delivery is not guaranteed.",
+      "fallback": "STYLE.md#rendering-and-lifecycle",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "accent-color",
+      "policy": "optional with verified fallback",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/forms/slider/guide.md",
+        "guides/forms/switch/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "css.properties.accent-color"
+      ],
+      "evidence": [
+        {
+          "key": "css.properties.accent-color",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/accent-color",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "93"
+            },
+            "edge": {
+              "version_added": "93"
+            },
+            "firefox": {
+              "version_added": "92"
+            },
+            "safari": [
+              {
+                "version_added": "26.2"
+              },
+              {
+                "notes": "Safari does not maintain minimum contrast for legibility of the control. See <a href=\"https://webkit.org/b/244233\">bug 244233</a>.",
+                "partial_implementation": true,
+                "version_added": "15.4",
+                "version_last": "26.1",
+                "version_removed": "26.2"
+              }
+            ]
+          }
+        }
+      ],
+      "restrictions": "Cosmetic only; the unstyled native control remains operable. Force unsupported CSS when checking fallback.",
+      "fallback": "STYLE.md#controls",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "focus-visible",
+      "policy": "optional with verified fallback",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/accessibility/accessibility/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "css.selectors.focus-visible"
+      ],
+      "evidence": [
+        {
+          "key": "css.selectors.focus-visible",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:focus-visible",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "86"
+            },
+            "edge": {
+              "version_added": "86"
+            },
+            "firefox": [
+              {
+                "version_added": "85"
+              },
+              {
+                "alternative_name": ":-moz-focusring",
+                "version_added": "4"
+              }
+            ],
+            "safari": {
+              "version_added": "15.4"
+            }
+          }
+        }
+      ],
+      "restrictions": "Keep a :focus outline as the default; do not remove it when :focus-visible is missing.",
+      "fallback": "STYLE.md#keyboard",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "grid",
+      "policy": "excluded/unverified",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/css/css-layout/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "css.properties.display.grid",
+        "css.properties.grid-template-columns"
+      ],
+      "evidence": [
+        {
+          "key": "css.properties.display.grid",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": null,
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "57"
+            },
+            "edge": [
+              {
+                "version_added": "16"
+              },
+              {
+                "prefix": "-ms-",
+                "version_added": "12"
+              }
+            ],
+            "firefox": {
+              "version_added": "52"
+            },
+            "safari": {
+              "version_added": "10.1"
+            }
+          }
+        },
+        {
+          "key": "css.properties.grid-template-columns",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template-columns",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "57"
+            },
+            "edge": [
+              {
+                "version_added": "16"
+              },
+              {
+                "alternative_name": "-ms-grid-columns",
+                "version_added": "12",
+                "version_removed": "79"
+              }
+            ],
+            "firefox": {
+              "version_added": "52"
+            },
+            "safari": {
+              "version_added": "10.1"
+            }
+          }
+        }
+      ],
+      "restrictions": "Use the documented flex layout until the proposed grid arrangement has native and fallback layout evidence.",
+      "fallback": "STYLE.md#layouts",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "container-queries",
+      "policy": "excluded/unverified",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/css/size-aware-styling/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "css.at-rules.container",
+        "css.properties.container-type"
+      ],
+      "evidence": [
+        {
+          "key": "css.at-rules.container",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@container",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "105"
+            },
+            "edge": {
+              "version_added": "105"
+            },
+            "firefox": {
+              "version_added": "110"
+            },
+            "safari": {
+              "version_added": "16"
+            }
+          }
+        },
+        {
+          "key": "css.properties.container-type",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/container-type",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "105"
+            },
+            "edge": {
+              "version_added": "105"
+            },
+            "firefox": {
+              "version_added": "110"
+            },
+            "safari": {
+              "version_added": "16"
+            }
+          }
+        }
+      ],
+      "restrictions": "Default to a wrapping/stacked layout. No essential content may depend on a container query.",
+      "fallback": "STYLE.md#layouts",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "dialog",
+      "policy": "excluded/unverified",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/ui-components/dialog/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "api.HTMLDialogElement.showModal",
+        "api.HTMLDialogElement.close",
+        "api.HTMLDialogElement.cancel_event"
+      ],
+      "evidence": [
+        {
+          "key": "api.HTMLDialogElement.showModal",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/HTMLDialogElement/showModal",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "37"
+            },
+            "edge": {
+              "version_added": "79"
+            },
+            "firefox": {
+              "version_added": "98"
+            },
+            "safari": {
+              "version_added": "15.4"
+            }
+          }
+        },
+        {
+          "key": "api.HTMLDialogElement.close",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/HTMLDialogElement/close",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "37"
+            },
+            "edge": {
+              "version_added": "79"
+            },
+            "firefox": {
+              "version_added": "98"
+            },
+            "safari": {
+              "version_added": "15.4"
+            }
+          }
+        },
+        {
+          "key": "api.HTMLDialogElement.cancel_event",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/HTMLDialogElement/cancel_event",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "37"
+            },
+            "edge": {
+              "version_added": "79"
+            },
+            "firefox": {
+              "version_added": "98"
+            },
+            "safari": {
+              "version_added": "15.4"
+            }
+          }
+        }
+      ],
+      "restrictions": "Use an inline settings panel with real buttons unless modal focus and fallback behavior are verified on every target profile.",
+      "fallback": "STYLE.md#overlays",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "popover",
+      "policy": "excluded/unverified",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/ui-components/menu/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "api.HTMLElement.showPopover",
+        "api.HTMLElement.hidePopover"
+      ],
+      "evidence": [
+        {
+          "key": "api.HTMLElement.showPopover",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/HTMLElement/showPopover",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "114"
+            },
+            "edge": {
+              "version_added": "114"
+            },
+            "firefox": {
+              "version_added": "125"
+            },
+            "safari": {
+              "version_added": "17"
+            }
+          }
+        },
+        {
+          "key": "api.HTMLElement.hidePopover",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/HTMLElement/hidePopover",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "114"
+            },
+            "edge": {
+              "version_added": "114"
+            },
+            "firefox": {
+              "version_added": "125"
+            },
+            "safari": {
+              "version_added": "17"
+            }
+          }
+        }
+      ],
+      "restrictions": "Use an in-flow disclosure of buttons; native popover presence does not verify dismissal or focus.",
+      "fallback": "STYLE.md#overlays",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "anchor-positioning",
+      "policy": "excluded/unverified",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/ui-components/menu/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "css.properties.anchor-name",
+        "css.properties.position-anchor",
+        "css.properties.position-area"
+      ],
+      "evidence": [
+        {
+          "key": "css.properties.anchor-name",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/anchor-name",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "125"
+            },
+            "edge": {
+              "version_added": "125"
+            },
+            "firefox": {
+              "version_added": "147"
+            },
+            "safari": {
+              "version_added": "26"
+            }
+          }
+        },
+        {
+          "key": "css.properties.position-anchor",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-anchor",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": [
+              {
+                "version_added": "151"
+              },
+              {
+                "notes": "The initial value is <code>none</code> instead of <code>normal</code> (see <a href=\"https://crbug.com/501399489\">bug 501399489</a>).",
+                "partial_implementation": true,
+                "version_added": "144",
+                "version_last": "150",
+                "version_removed": "151"
+              },
+              {
+                "notes": "The initial value is <code>auto</code> instead of <code>normal</code> (see <a href=\"https://crbug.com/460415950\">bug 460415950</a>).",
+                "partial_implementation": true,
+                "version_added": "127",
+                "version_last": "143",
+                "version_removed": "144"
+              },
+              {
+                "notes": "The initial value is <code>implicit</code> instead of <code>normal</code> (see <a href=\"https://crbug.com/340878604\">bug 340878604</a>).",
+                "partial_implementation": true,
+                "version_added": "125",
+                "version_last": "126",
+                "version_removed": "127"
+              }
+            ],
+            "edge": [
+              {
+                "version_added": "151"
+              },
+              {
+                "notes": "The initial value is <code>none</code> instead of <code>normal</code> (see <a href=\"https://crbug.com/501399489\">bug 501399489</a>).",
+                "partial_implementation": true,
+                "version_added": "144",
+                "version_last": "150",
+                "version_removed": "151"
+              },
+              {
+                "notes": "The initial value is <code>auto</code> instead of <code>normal</code> (see <a href=\"https://crbug.com/460415950\">bug 460415950</a>).",
+                "partial_implementation": true,
+                "version_added": "127",
+                "version_last": "143",
+                "version_removed": "144"
+              },
+              {
+                "notes": "The initial value is <code>implicit</code> instead of <code>normal</code> (see <a href=\"https://crbug.com/340878604\">bug 340878604</a>).",
+                "partial_implementation": true,
+                "version_added": "125",
+                "version_last": "126",
+                "version_removed": "127"
+              }
+            ],
+            "firefox": [
+              {
+                "version_added": "151"
+              },
+              {
+                "notes": "The initial value is <code>auto</code> instead of <code>normal</code> (see <a href=\"https://bugzil.la/2030351\">bug 2030351</a>.",
+                "partial_implementation": true,
+                "version_added": "147",
+                "version_last": "150",
+                "version_removed": "151"
+              }
+            ],
+            "safari": [
+              {
+                "version_added": "27"
+              },
+              {
+                "notes": "The initial value is <code>auto</code> instead of <code>normal</code> (see <a href=\"https://webkit.org/b/308981\">bug 308981</a> and <a href=\"https://webkit.org/b/311941\">bug 311941</a>).",
+                "partial_implementation": true,
+                "version_added": "26",
+                "version_last": "26.6",
+                "version_removed": "27"
+              }
+            ]
+          }
+        },
+        {
+          "key": "css.properties.position-area",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-area",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": [
+              {
+                "notes": "The <code>position-area</code> property changes the position of absolutely positioned elements that do not find an anchor. See <a href=\"https://crbug.com/388575663\">bug 388575663</a>.",
+                "version_added": "129"
+              },
+              {
+                "alternative_name": "inset-area",
+                "version_added": "125",
+                "version_last": "130",
+                "version_removed": "131"
+              }
+            ],
+            "edge": [
+              {
+                "notes": "The <code>position-area</code> property changes the position of absolutely positioned elements that do not find an anchor. See <a href=\"https://crbug.com/388575663\">bug 388575663</a>.",
+                "version_added": "129"
+              },
+              {
+                "alternative_name": "inset-area",
+                "version_added": "125",
+                "version_last": "130",
+                "version_removed": "131"
+              }
+            ],
+            "firefox": {
+              "version_added": "147"
+            },
+            "safari": {
+              "version_added": "26"
+            }
+          }
+        }
+      ],
+      "restrictions": "Use in-flow controls. A floating menu must explicitly flip/clamp and restore focus, tested without anchors.",
+      "fallback": "STYLE.md#overlays",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "scheduler",
+      "policy": "excluded/unverified",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/performance/break-up-long-tasks/guide.md",
+        "guides/performance/schedule-tasks-by-priority/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "api.Scheduler.postTask",
+        "api.Scheduler.yield"
+      ],
+      "evidence": [
+        {
+          "key": "api.Scheduler.postTask",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Scheduler/postTask",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "94"
+            },
+            "edge": {
+              "version_added": "94"
+            },
+            "firefox": {
+              "version_added": "142"
+            },
+            "safari": {
+              "version_added": false
+            }
+          }
+        },
+        {
+          "key": "api.Scheduler.yield",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Scheduler/yield",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "129"
+            },
+            "edge": {
+              "version_added": "129"
+            },
+            "firefox": {
+              "version_added": "142"
+            },
+            "safari": {
+              "version_added": false
+            }
+          }
+        }
+      ],
+      "restrictions": "Use bounded chunks and setTimeout yielding for presentation only, never transport or MIDI scheduling.",
+      "fallback": "STYLE.md#rendering-and-lifecycle",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "content-visibility",
+      "policy": "excluded/unverified",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/performance/defer-rendering-heavy-content/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "css.properties.content-visibility.auto"
+      ],
+      "evidence": [
+        {
+          "key": "css.properties.content-visibility.auto",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": null,
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "85"
+            },
+            "edge": {
+              "version_added": "85"
+            },
+            "firefox": {
+              "version_added": "125"
+            },
+            "safari": [
+              {
+                "version_added": "26"
+              },
+              {
+                "impl_url": "https://webkit.org/b/283846",
+                "notes": "Skipped content is not findable via find-in-page.",
+                "partial_implementation": true,
+                "version_added": "18",
+                "version_last": "18.6",
+                "version_removed": "26"
+              }
+            ]
+          }
+        }
+      ],
+      "restrictions": "Skip expensive offscreen painting in application code without removing logical items or accessibility.",
+      "fallback": "STYLE.md#rendering-and-lifecycle",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "move-before",
+      "policy": "excluded/unverified",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/ui-behaviors/move-dom-element-without-losing-state/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "api.Element.moveBefore"
+      ],
+      "evidence": [
+        {
+          "key": "api.Element.moveBefore",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Element/moveBefore",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "133"
+            },
+            "edge": {
+              "version_added": "133"
+            },
+            "firefox": {
+              "version_added": "144"
+            },
+            "safari": {
+              "impl_url": "https://webkit.org/b/281223",
+              "version_added": false
+            }
+          }
+        }
+      ],
+      "restrictions": "Update keyed nodes in place; if order changes, save/restore focus and defer through Bindings.whenIdle.",
+      "fallback": "STYLE.md#navigation-and-dragging",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "switch-control",
+      "policy": "excluded/unverified",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/forms/switch/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "html.elements.input.switch"
+      ],
+      "evidence": [
+        {
+          "key": "html.elements.input.switch",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/input/checkbox#switch",
+          "status": {
+            "deprecated": false,
+            "experimental": true,
+            "standard_track": false
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": false
+            },
+            "edge": {
+              "version_added": false
+            },
+            "firefox": {
+              "version_added": false
+            },
+            "safari": {
+              "version_added": "17.4"
+            }
+          }
+        }
+      ],
+      "restrictions": "Labeled checkbox or aria-pressed button.",
+      "fallback": "STYLE.md#controls",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "focusgroup",
+      "policy": "excluded/unverified",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/ui-components/toolbar/guide.md",
+        "guides/ui-components/menu/guide.md",
+        "guides/ui-components/tabs/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "html.global_attributes.focusgroup"
+      ],
+      "evidence": [
+        {
+          "key": "html.global_attributes.focusgroup",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": null,
+          "status": {
+            "deprecated": false,
+            "experimental": true,
+            "standard_track": false
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "150"
+            },
+            "edge": {
+              "version_added": "150"
+            },
+            "firefox": {
+              "version_added": false
+            },
+            "safari": {
+              "version_added": false
+            }
+          }
+        }
+      ],
+      "restrictions": "Implement scoped roving tabindex only for a complete composite widget; otherwise keep ordinary buttons.",
+      "fallback": "STYLE.md#keyboard",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "invoker-commands",
+      "policy": "excluded/unverified",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/ui-components/dialog/guide.md",
+        "guides/ui-components/menu/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "api.HTMLButtonElement.commandForElement"
+      ],
+      "evidence": [
+        {
+          "key": "api.HTMLButtonElement.commandForElement",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/HTMLButtonElement/commandForElement",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "135"
+            },
+            "edge": {
+              "version_added": "135"
+            },
+            "firefox": {
+              "version_added": "144"
+            },
+            "safari": {
+              "version_added": "26.2"
+            }
+          }
+        }
+      ],
+      "restrictions": "Use explicit button handlers. No required action may depend on declarative command support.",
+      "fallback": "STYLE.md#overlays",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "sanitizer",
+      "policy": "excluded/unverified",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/security/sanitize-untrusted-html/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "api.Element.setHTML",
+        "api.Sanitizer"
+      ],
+      "evidence": [
+        {
+          "key": "api.Element.setHTML",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Element/setHTML",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "notes": [
+                "Chrome 105 to Chrome 118 (inclusive) supported this method with a significantly different specification.",
+                "Before version 153, the <code>&lt;base&gt;</code> element was not removed from a configuration's allowlist, which could manipulate a document's relative URLs. See <a href=\"https://github.com/whatwg/html/pull/12664\">whatwg/html#12664</a>.",
+                "Before version 152, HTML is sanitized after parsing instead of during parsing. For example, text on either side of a removed element isn't merged into a single text node. See <a href=\"https://github.com/whatwg/html/pull/12756\">whatwg/html#12756</a>."
+              ],
+              "version_added": "146"
+            },
+            "edge": {
+              "notes": [
+                "Edge 105 to Edge 118 (inclusive) supported this method with a significantly different specification.",
+                "Before version 153, the <code>&lt;base&gt;</code> element was not removed from a configuration's allowlist, which could manipulate a document's relative URLs. See <a href=\"https://github.com/whatwg/html/pull/12664\">whatwg/html#12664</a>.",
+                "Before version 152, HTML is sanitized after parsing instead of during parsing. For example, text on either side of a removed element isn't merged into a single text node. See <a href=\"https://github.com/whatwg/html/pull/12756\">whatwg/html#12756</a>."
+              ],
+              "version_added": "146"
+            },
+            "firefox": {
+              "notes": [
+                "The <code>&lt;base&gt;</code> element is not removed from a configuration's allowlist, potentially allowing manipulation of a document's relative URLs. See <a href=\"https://github.com/whatwg/html/pull/12664\">whatwg/html#12664</a>.",
+                "Before version 159, HTML is sanitized after parsing instead of during parsing. For example, text on either side of a removed element isn't merged into a single text node. See <a href=\"https://github.com/whatwg/html/pull/12756\">whatwg/html#12756</a>."
+              ],
+              "version_added": "148"
+            },
+            "safari": {
+              "impl_url": "https://webkit.org/b/303808",
+              "version_added": false
+            }
+          }
+        },
+        {
+          "key": "api.Sanitizer",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Sanitizer",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "notes": "Chrome 105 to Chrome 118 (inclusive) supported this interface name with a significantly different specification.",
+              "version_added": "146"
+            },
+            "edge": {
+              "notes": "Edge 105 to Edge 118 (inclusive) supported this interface name with a significantly different specification.",
+              "version_added": "146"
+            },
+            "firefox": {
+              "version_added": "148"
+            },
+            "safari": {
+              "impl_url": "https://webkit.org/b/303808",
+              "version_added": false
+            }
+          }
+        }
+      ],
+      "restrictions": "Plain text is the default. Rich HTML requires a separate scoped decision and reviewed sanitization.",
+      "fallback": "STYLE.md#security-and-files",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "trusted-types",
+      "policy": "excluded/unverified",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [
+        "guides/security/security/guide.md"
+      ],
+      "requiredSubfeatures": [
+        "api.TrustedTypePolicyFactory"
+      ],
+      "evidence": [
+        {
+          "key": "api.TrustedTypePolicyFactory",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/TrustedTypePolicyFactory",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "83"
+            },
+            "edge": {
+              "version_added": "83"
+            },
+            "firefox": {
+              "version_added": "148"
+            },
+            "safari": {
+              "version_added": "26"
+            }
+          }
+        }
+      ],
+      "restrictions": "Do not prescribe a CSP or Trusted Types policy that breaks required host loading/localhost connections.",
+      "fallback": "STYLE.md#security-and-files",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    },
+    {
+      "id": "web-midi",
+      "policy": "excluded/unverified",
+      "scope": "Only the listed subfeatures, not the whole upstream feature group",
+      "upstreamGuides": [],
+      "requiredSubfeatures": [
+        "api.Navigator.requestMIDIAccess"
+      ],
+      "evidence": [
+        {
+          "key": "api.Navigator.requestMIDIAccess",
+          "source": "https://github.com/mdn/browser-compat-data/tree/v8.1.7",
+          "mdn": "https://developer.mozilla.org/docs/Web/API/Navigator/requestMIDIAccess",
+          "status": {
+            "deprecated": false,
+            "experimental": false,
+            "standard_track": true
+          },
+          "desktopBrowserSupport": {
+            "chrome": {
+              "version_added": "43"
+            },
+            "edge": {
+              "version_added": "79"
+            },
+            "firefox": {
+              "notes": "API access is gated by installation of a <a href=\"https://support.mozilla.org/en-US/kb/site-permission-add-ons\">site permission add-on</a> (user prompt), secure context, and <a href=\"https://developer.mozilla.org/docs/Web/HTTP/Headers/Feature-Policy/midi\"><code>Permission Policy: midi</code></a>.",
+              "version_added": "108"
+            },
+            "safari": {
+              "impl_url": "https://webkit.org/b/107250",
+              "version_added": false
+            }
+          }
+        }
+      ],
+      "restrictions": "Use Luna.MidiInput/SendMidi, not browser Web MIDI.",
+      "fallback": "STYLE.md#rendering-and-lifecycle",
+      "verification": {
+        "automated": "probe presence separately from behavior; see diagnostic",
+        "native": "not-run",
+        "accessibility": "manual-required"
+      },
+      "observedSupport": {
+        "native-macos": "unknown",
+        "native-windows": "unknown",
+        "browser-development": "unknown"
+      }
+    }
+  ]
+}

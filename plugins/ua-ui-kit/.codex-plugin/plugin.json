@@ -1,0 +1,32 @@
+{
+  "name": "ua-ui-kit",
+  "version": "0.1.0",
+  "description": "Style LUNA Add Ons and other HTML views: the standard LUNA look or general web controls, layered so a style overrides the look and layout of the one it extends while keeping keyboard, accessibility, security, file, engine and lifecycle rules. Carries the styles, their design tokens and working examples, and the apply-style skill; use with the ua-luna-builder plugin",
+  "author": {
+    "name": "Universal Audio",
+    "url": "https://www.uaudio.com"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "luna",
+    "universal-audio",
+    "ui-kit",
+    "style",
+    "design-tokens",
+    "add-on"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "LUNA ui-kit",
+    "shortDescription": "Give LUNA Add Ons and HTML views the LUNA look or solid web controls.",
+    "longDescription": "Apply a ui-kit style to a LUNA Add On or any HTML view: the standard LUNA look with its design tokens and patterns, or general web controls with LUNA's compatibility policy. Styles layer: LUNA overrides look and layout while keyboard, accessibility and Add On contracts stay intact.",
+    "developerName": "Universal Audio",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Make my Add On's marker list look like LUNA.",
+      "Restyle this settings page with the ui-kit's web style.",
+      "Which ui-kit style should this Add On use, and what does it change?"
+    ]
+  }
+}
